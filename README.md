@@ -1,135 +1,159 @@
-# ALDA — Hệ thống quản lý vận hành sản xuất (bản dựng lại)
+# ALDA ERP — Hệ thống quản lý vận hành sản xuất
 
-Dựng lại từ khảo sát trực tiếp hệ thống gốc `alda-b2m.pages.dev` (đăng nhập, đi qua ~25 màn hình,
-ghi lại cột dữ liệu, tab, KPI, luồng nghiệp vụ và các lời gọi API).
+Clone theo hệ thống gốc `alda-b2m.pages.dev` (Bình áp lực · Nồi hơi · Bồn bể).
+**11 cụm:** Tổng quan, Việc của tôi, Chat nội bộ, Bán hàng, Sản xuất, Mua hàng, Kho,
+Danh mục, Báo cáo & BI, Nội bộ, Quản trị.
 
 | Lớp | Công nghệ |
 |---|---|
 | Frontend | React 18 + TypeScript + Vite + React Router |
-| Backend | Supabase: PostgreSQL 15+, Auth, Row Level Security, Realtime, Edge Functions (Deno) |
-| Hosting | Cloudflare Pages (giống bản gốc) |
-
-> **Lưu ý trung thực:** bản gốc là Flutter đã biên dịch — mã nguồn và logic bên trong không đọc được từ web.
-> Bản này giữ **đúng cấu trúc, màn hình, cột, luồng và mô hình phân quyền quan sát được**; logic xử lý được viết mới.
+| Backend | Supabase: PostgreSQL 17, Auth, Row Level Security, Realtime, Edge Functions (Deno) |
+| Hosting | Cloudflare Pages |
+| Font / Icon | Be Vietnam Pro + Material Icons (subset gốc) — đã kèm trong `frontend/public/fonts` |
 
 ---
 
-## 1. Cấu trúc thư mục
+## 1. Yêu cầu máy cài (cài full)
 
+- **Node.js 20+** (khuyến nghị 22) — https://nodejs.org
+- **Docker** — Docker Desktop (Windows/Mac) **hoặc** Docker Engine (Linux / WSL2 Ubuntu)
+- **Git**
+- Supabase CLI: **không cần cài riêng**, chạy qua `npx -y supabase@latest ...`
+
+> Repo là **private** và đã kèm đầy đủ mã nguồn + logo + font. Chỉ `node_modules/`, `dist/`
+> và `.env.local` là không commit (sinh lại khi cài — xem bên dưới).
+
+---
+
+## 2. Lấy mã nguồn
+
+```bash
+git clone https://github.com/manhgg22/alda-erp.git
+cd alda-erp
 ```
-alda/
-├─ backend/
-│  ├─ supabase/migrations/      9 file SQL — chạy theo thứ tự (62 bảng, 7 view, RLS cho mọi bảng)
-│  ├─ supabase/functions/       admin-create-user (tạo tài khoản bằng service role, phía server)
-│  └─ test/                     kiểm thử phân quyền + nghiệp vụ (22 ca) trên Postgres local
-└─ frontend/
-   ├─ src/lib/                  supabase client, auth + quyền (can(module, action)), định dạng
-   ├─ src/config/               menu, danh sách module/hành động, cấu hình các trang danh sách
-   ├─ src/components/           Layout (sidebar, Ctrl+K), ListPage, RecordForm, UI
-   ├─ src/pages/                các màn hình nghiệp vụ
-   └─ public/_redirects         cho Cloudflare Pages (điều hướng SPA)
+
+Cấu trúc:
+```
+backend/
+  supabase/migrations/   42 file SQL (chạy theo thứ tự tên): RBAC/RLS mọi bảng,
+                         luồng PR → Báo giá → PO, kho giá vốn + ghi sổ nguyên tử (chặn xuất quá tồn),
+                         kiểm kê, truy xuất lô/heat, reports, chat, BI...
+  supabase/functions/    admin-create-user (Edge Function tạo tài khoản bằng service role)
+  supabase/config.jsonc  cấu hình Supabase local (API 54321, DB 54322, Studio 54323)
+  test/                  kiểm thử RLS + nghiệp vụ
+frontend/
+  src/lib/        supabase client, auth + quyền can(module, action), định dạng, PDF
+  src/config/     menu, icons (Material subset), cấu hình bảng (lists), reports
+  src/components/ Layout (sidebar, Ctrl+K), ListPage (lọc/cột/phân trang/xuất), RecordForm, UI
+  src/pages/      các màn nghiệp vụ (Dashboard, PrForm, PrDetail, Quote*, Purchase*, Stock*, ...)
+  public/         logo ALDA, font, manifest
 ```
 
-## 2. Cài backend (Supabase)
+---
 
-Cần: tài khoản https://supabase.com, Node 20+, Supabase CLI (`npm i -g supabase`).
+## 3. Dựng backend (Supabase local)
 
 ```bash
 cd backend
-supabase login
-supabase link --project-ref <mã-project>          # Settings → General → Reference ID
-supabase db push                                   # chạy 9 migration
-supabase functions deploy admin-create-user        # hàm tạo tài khoản
+npx -y supabase@latest start      # lần đầu kéo image + áp tự động cả 42 migration (vài phút)
+npx -y supabase@latest status     # in ra URL + API keys
 ```
 
-Không dùng CLI? Mở **SQL Editor** trên Supabase, dán lần lượt 9 file trong `supabase/migrations/` theo thứ tự tên.
+Từ `supabase status`, **ghi lại** để điền cho frontend (mục 4):
+- `API URL`  → thường `http://127.0.0.1:54321`
+- `anon key` → JWT dài
 
-**Tạo admin đầu tiên:** Authentication → Users → *Add user* (email + mật khẩu), rồi chạy trong SQL Editor:
-
-```sql
-update profiles set role_id = 'admin', full_name = 'Tên của bạn' where email = 'email@cua-ban.vn';
+Lệnh hữu ích:
+```bash
+npx -y supabase@latest stop            # dừng
+npx -y supabase@latest db reset        # xoá sạch + áp lại toàn bộ migration
 ```
 
-Từ đó admin tạo các tài khoản khác ngay trong app: **Quản trị → Người dùng → Tạo tài khoản**
-(người dùng mới bị buộc đổi mật khẩu tạm ở lần đăng nhập đầu).
+### Tạo tài khoản quản trị đầu tiên
 
-## 3. Chạy frontend
+Lấy `service_role key` từ `supabase status`, thay vào `SERVICE_KEY`:
 
 ```bash
-cd frontend
-cp .env.example .env.local      # điền VITE_SUPABASE_URL và VITE_SUPABASE_ANON_KEY (Settings → API)
-npm install
-npm run dev                     # http://localhost:5173
-npm run build                   # ra thư mục dist/
+curl -X POST "http://127.0.0.1:54321/auth/v1/admin/users" \
+  -H "apikey: SERVICE_KEY" -H "Authorization: Bearer SERVICE_KEY" -H "Content-Type: application/json" \
+  -d '{"email":"admin@alda.vn","password":"MatKhau@123","email_confirm":true,"user_metadata":{"full_name":"Quản trị"}}'
 ```
 
-## 4. Deploy lên Cloudflare Pages
+Nâng quyền admin — mở **Studio** http://127.0.0.1:54323 → SQL Editor (hoặc psql):
+```sql
+update profiles set role_id='admin', full_name='Quản trị' where email='admin@alda.vn';
+```
 
-Workers & Pages → Create → Pages → kết nối Git repo (hoặc upload thư mục `dist/`):
-
-- Build command: `npm run build` · Output: `dist` · Root directory: `frontend`
-- Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
-
-Khoá `anon/publishable` nằm trong trình duyệt là **bình thường**; an toàn do RLS quyết định.
-**Không bao giờ** đưa `service_role` key vào frontend.
+Sau đó tạo tài khoản khác ngay trong app: **Quản trị → Người dùng → Tạo tài khoản**.
 
 ---
 
-## 5. Đối chiếu màn hình gốc → bản mới
-
-| Hệ thống gốc (quan sát) | Bản mới | Ghi chú |
-|---|---|---|
-| Tổng quan: số liệu chính, việc cần xử lý, hoạt động gần đây, lọc 30 ngày | `/` | Số liệu theo quyền người xem |
-| Việc của tôi, thông báo | `/viec` | Giao việc, hạn, trạng thái; thông báo realtime |
-| Chat nội bộ | `/chat` | Supabase Realtime, nhóm & nhắn riêng |
-| Bán hàng: Hợp đồng (Chờ duyệt / Đang hiệu lực / Sắp hết hạn 30 ngày / Bị từ chối), Khách hàng | `/sales`, `/sales/customers`, `/sales/orders` | Luồng duyệt hợp đồng |
-| Mua hàng: PR (Chờ tôi duyệt / Đã duyệt chưa mua / Quá hạn), Báo giá, PO | `/purchasing`, `/purchasing/quotes`, `/purchasing/po` | |
-| Form PR: Tiêu đề, Kho nhận, Ngày cần, Ưu tiên Thường/Gấp, Lý do, **Dự án căn cứ**, vật tư / **hàng ngoài danh mục**, **lưu nháp tự động**, Gửi duyệt | `/purchasing/pr/new` | Chia số lượng theo dự án, **lấy phần còn thiếu theo BOM** |
-| Quản lý dự án — 7 tab: Đơn hàng & dự án, Kiểm tra đơn, Bảng tiến độ, Biểu đồ Gantt, Báo cáo sản lượng, Lỗi & phát sinh, Mẫu tiến độ; KPI: Đang SX / Chờ chuyển kỹ thuật / Giao trong 14 ngày / Trễ hạn / Vướng-tạm dừng | `/projects` | Đủ 7 tab và 5 KPI |
-| Sổ cắt vật liệu: Đã cắt / Chờ cắt, tìm theo mã tấm, mã miếng, heat…, Cách cắt, Cắt vật liệu | `/cutting` | |
-| Hàn & kiểm tra: Mối hàn / Thợ hàn / WPS | `/production/welding` | Cảnh báo chứng chỉ thợ hàn hết hạn |
-| Xuất & điều chuyển (KPI Xuất kho / Điều chuyển / Đang vận chuyển), Nhập kho | `/warehouse/issue`, `/warehouse/receipts` | Số phiếu PN/PX/DC-YYMM-NNNN, **chặn xuất quá tồn** |
-| Kiểm kê (số phiếu PK-2612-0001, kho kiểm, người kiểm, số dòng) | `/warehouse/counts` | Nạp tồn sổ sách → đếm → chốt chênh lệch vào sổ kho |
-| Tồn kho: Tồn hiện tại / Nhập–xuất–tồn / Theo vị trí; Theo vật tư / Theo kho; Dưới tối thiểu, Hết hàng; Tồn thực tế, Chờ xuất, Khả dụng | `/warehouse/stock` | |
-| Truy xuất nguồn gốc: Theo vật tư / Lô-serial / Mã truy vết-heat, dòng thời gian | `/warehouse/trace` | |
-| Cài đặt kho: Nhà máy · bộ phận · kho / Vị trí trong kho | `/warehouse/settings` | |
-| Thành phẩm, Định mức BOM (BOM thành phẩm / Mẫu BOM theo loại), Vật tư (cây danh mục, NCC chính, Ngừng sử dụng), Đối tác, Nhân sự | `/products`, `/bom`, `/materials`, `/partners`, `/employees` | **Đối tác ẩn MST/SĐT/email… theo quyền** (🔒) như bản gốc |
-| Báo cáo & BI: Dashboard (vd "Điều hành"), Câu hỏi, Thư viện mẫu | `/bi` | Tạo câu hỏi kéo-thả đơn giản, biểu đồ cột/bảng |
-| Thông báo, Bình chọn, Thưởng (route gốc `/announcements`, `/poll`, `/binhchon`, `/thuong`) | `/announcements`, `/poll`, `/thuong` | Nghiệp vụ suy đoán — cần xác nhận |
-| Quản trị: người dùng, phân quyền, nhật ký, cài đặt, thương hiệu | `/admin/*` | Ma trận quyền chỉnh trực tiếp; quyền riêng theo người |
-| Trang 403 "Bạn không có quyền truy cập", 404 | Có | |
-| Tìm nhanh Ctrl+K | Có | Màn hình, vật tư, PR, số phiếu |
-
-## 6. Phân quyền
-
-- `roles` (vai trò, có kế thừa `base_role`) → `role_permissions` (module × hành động) → `user_perm_overrides` (riêng từng người).
-- Hành động: `view, create, edit, delete, approve, export, view_sensitive`.
-- Kiểm tra **2 lớp**: frontend ẩn menu/nút theo `can()`; **backend RLS chặn thật** theo `has_perm()` — kể cả khi ai đó gọi API trực tiếp.
-- 8 vai trò seed sẵn: Quản trị, Kinh doanh, Mua hàng, Kế toán, Kỹ thuật, Thủ kho, QC, Lái xe (+ Cơ bản). Ma trận là **đề xuất**, admin chỉnh trong app.
-
-## 7. Đã kiểm chứng / chưa kiểm chứng
-
-**Đã kiểm chứng**
-- 8 migration chạy sạch trên PostgreSQL 16 (giả lập Supabase), chạy lại lần 2 không lỗi, không nhân đôi dữ liệu seed.
-- 22 ca kiểm thử phân quyền + nghiệp vụ đều đạt (`backend/test/10_rls_business_tests.sql`): số chứng từ tự sinh, chặn xuất quá tồn,
-  kiểm kê ghi chênh lệch, truy xuất theo heat, ẩn trường nhạy cảm, chặn tự duyệt / tự nâng quyền, PR nháp sửa được – PR đã duyệt không sửa được,
-  thông báo duyệt, chat riêng tư theo thành viên, người chưa đăng nhập bị chặn, nhật ký kiểm toán.
-- Frontend qua kiểm tra kiểu TypeScript (strict) — 0 lỗi.
-
-**Chưa kiểm chứng** (môi trường dựng không có mạng để cài thư viện)
-- Chưa chạy `npm install` / `npm run build` / mở giao diện thật. Lần build đầu có thể lộ vài lỗi nhỏ cần sửa.
-- Chưa chạy với PostgREST thật: các truy vấn nhúng quan hệ qua view (vd `partners_v(name)`) cần thử trên Supabase.
-- Edge Function chưa deploy thử.
-
-**Chưa làm so với bản gốc**
-- `dynamic-ui` (cấu hình giao diện động), giao diện sao lưu/khôi phục, chế độ offline, push notification trên điện thoại, in phiếu PDF.
-- Chi tiết trường của các màn hình đang trống dữ liệu ở bản gốc được suy ra theo nghiệp vụ chuẩn.
-
-## 8. Chạy lại kiểm thử backend (máy có PostgreSQL)
+## 4. Chạy frontend
 
 ```bash
-createdb alda_test
-psql -d alda_test -f backend/test/00_supabase_stub.sql
-for f in backend/supabase/migrations/*.sql; do psql -d alda_test -v ON_ERROR_STOP=1 -f "$f"; done
-psql -d alda_test -f backend/test/10_rls_business_tests.sql
+cd frontend
+cp .env.example .env.local        # Windows: copy .env.example .env.local
 ```
+
+Sửa `.env.local`:
+```
+VITE_SUPABASE_URL=http://127.0.0.1:54321
+VITE_SUPABASE_ANON_KEY=<anon key từ supabase status>
+```
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # build production → dist/
+npm run typecheck  # kiểm kiểu TypeScript
+```
+
+Mở trình duyệt → đăng nhập bằng tài khoản admin vừa tạo.
+
+---
+
+## 5. Deploy Cloudflare Pages (tùy chọn)
+
+- Dựng Supabase cloud (supabase.com): `supabase link --project-ref <ref>` → `supabase db push`
+  (áp 42 migration) → `supabase functions deploy admin-create-user`.
+- Pages: Build `npm run build` · Output `dist` · Root `frontend` · env `VITE_SUPABASE_URL`,
+  `VITE_SUPABASE_ANON_KEY` (dùng **anon/publishable** key; **không bao giờ** đưa `service_role` vào frontend — an toàn do RLS).
+
+---
+
+## 6. Phân quyền (RBAC + RLS)
+
+- `roles` → `role_permissions` (module × hành động) → ghi đè theo người.
+- Hành động: `view, create, edit, delete, approve, export, view_sensitive`.
+- **2 lớp:** frontend ẩn menu/nút theo `can()`; **backend RLS chặn thật** theo `has_perm()`
+  kể cả khi gọi API trực tiếp.
+- 8 vai trò: Quản trị, Kinh doanh, Mua hàng, Kế toán, Kỹ thuật, Thủ kho, QC, Lái xe (+ Cơ bản).
+- Chỉnh ma trận quyền trong app: **Quản trị → Vai trò & phân quyền**.
+
+---
+
+## 7. Ghi chú Windows + WSL
+
+Nếu chạy Supabase trong Docker của **WSL Ubuntu** mà trình duyệt Windows **không gọi được**
+`http://127.0.0.1:54321` (WinNAT giữ cổng ở dải động), tạo relay cổng thấp rồi trỏ app sang:
+
+```powershell
+# Chạy ở PowerShell (KHÔNG gõ "wsl" trước)
+wsl -d Ubuntu-24.04 node -e "const n=require('net');n.createServer(c=>{const u=n.connect(54321,'127.0.0.1');c.pipe(u);u.pipe(c);c.on('error',()=>u.destroy());u.on('error',()=>c.destroy())}).listen(18321,'127.0.0.1',()=>console.log('relay up'))"
+```
+→ đặt `VITE_SUPABASE_URL=http://127.0.0.1:18321` trong `.env.local`.
+
+---
+
+## 8. Kiểm thử
+
+- Đã audit **FE** (đối chiếu từng màn với bản gốc) và **BE** qua API/RPC theo từng role:
+  RLS chặn đúng theo vai trò, chặn ghi trái phép, **chặn xuất quá tồn**, nhập/xuất kho ghi sổ đúng,
+  đánh số chứng từ tự động (PR/PO/phiếu kho), luồng gửi–duyệt PR & Hợp đồng, báo cáo chạy.
+- Kiểm thử SQL (máy có psql):
+  ```bash
+  createdb alda_test
+  psql -d alda_test -f backend/test/00_supabase_stub.sql
+  for f in backend/supabase/migrations/*.sql; do psql -d alda_test -v ON_ERROR_STOP=1 -f "$f"; done
+  psql -d alda_test -f backend/test/10_rls_business_tests.sql
+  ```
