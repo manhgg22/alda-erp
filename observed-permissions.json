@@ -1,0 +1,577 @@
+{
+  "sales": [
+    {
+      "module": "sales",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "sales",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "sales",
+      "action": "update",
+      "allowed": true
+    },
+    {
+      "module": "sales",
+      "action": "export",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "bi",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "bi",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "warehouse",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "update",
+      "allowed": true
+    },
+    {
+      "module": "warehouse.in",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse.out",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse.count",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse.stock",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse.trace",
+      "action": "view",
+      "allowed": false
+    },
+    {
+      "module": "materials.items",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "materials.items",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "projects.issues",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "projects.issues",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "materials.import",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "warehouse.transfer",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "materials.suppliers",
+      "action": "view",
+      "allowed": false
+    },
+    {
+      "module": "materials.partners",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "materials.partners",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "materials.products",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "materials.products",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "materials.products",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "projects.templates",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "materials.suppliers",
+      "action": "update",
+      "allowed": false
+    }
+  ],
+  "purchasing": [
+    {
+      "module": "materials",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "purchasing",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "reports",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "warehouse",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "materials",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "update",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "materials",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "projects",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "approve",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "approve",
+      "allowed": true
+    },
+    {
+      "module": "prices",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "rpt_purchasing",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "reports",
+      "action": "export",
+      "allowed": true
+    },
+    {
+      "module": "bi",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "bi",
+      "action": "create",
+      "allowed": true
+    }
+  ],
+  "accountant": [
+    {
+      "module": "materials",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "purchasing",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "reports",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "projects",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "materials",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "projects",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "materials",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "projects",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "approve",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "approve",
+      "allowed": false
+    },
+    {
+      "module": "rpt_stock",
+      "action": "view",
+      "allowed": false
+    },
+    {
+      "module": "rpt_purchasing",
+      "action": "view",
+      "allowed": false
+    },
+    {
+      "module": "rpt_projects",
+      "action": "view",
+      "allowed": false
+    },
+    {
+      "module": "reports",
+      "action": "export",
+      "allowed": false
+    },
+    {
+      "module": "prices",
+      "action": "view",
+      "allowed": false
+    },
+    {
+      "module": "bi",
+      "action": "view",
+      "allowed": true
+    }
+  ],
+  "engineer": [
+    {
+      "module": "projects",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "update",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "purchasing",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "purchasing",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "sales",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "bi",
+      "action": "view",
+      "allowed": true
+    }
+  ],
+  "qc": [
+    {
+      "module": "materials",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "warehouse",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "purchasing",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "reports",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "create",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "projects",
+      "action": "create",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "module": "projects",
+      "action": "update",
+      "allowed": true
+    },
+    {
+      "module": "materials",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "projects",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "module": "warehouse",
+      "action": "approve",
+      "allowed": false
+    },
+    {
+      "module": "purchasing",
+      "action": "approve",
+      "allowed": false
+    },
+    {
+      "module": "prices",
+      "action": "view",
+      "allowed": false
+    },
+    {
+      "module": "rpt_projects",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "reports",
+      "action": "export",
+      "allowed": true
+    },
+    {
+      "module": "sales",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "bi",
+      "action": "view",
+      "allowed": true
+    },
+    {
+      "module": "bi",
+      "action": "create",
+      "allowed": true
+    }
+  ]
+}

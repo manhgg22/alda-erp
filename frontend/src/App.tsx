@@ -1,0 +1,133 @@
+import { StockPage } from './pages/Stock'
+import type { ReactNode } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
+import { AuthProvider, useAuth, type Action } from './lib/auth'
+import { Layout } from './components/Layout'
+import { ListPage } from './components/ListPage'
+import { Forbidden, NotFound } from './components/ui'
+import * as L from './config/lists'
+import { Login, Recover } from './pages/Login'
+import { Dashboard } from './pages/Dashboard'
+import { MyWork } from './pages/MyWork'
+import { Chat } from './pages/Chat'
+import { PrForm } from './pages/PrForm'
+import { PrDetail } from './pages/PrDetail'
+import { PurchaseForm } from './pages/PurchaseForm'
+import { PurchaseDetail } from './pages/PurchaseDetail'
+import { QuoteDetail } from './pages/QuoteDetail'
+import { Icon } from './config/icons'
+import { StockDocForm, TracePage, WarehouseSettings } from './pages/Warehouse'
+import { StockDocument } from './pages/StockDocument'
+import { StockDetail } from './pages/StockDetail'
+import { MaterialDetail } from './pages/MaterialDetail'
+import { StockLocations } from './pages/StockLocations'
+import { CuttingPage, ProjectsPage, WeldingPage } from './pages/Production'
+import { BomPage } from './pages/Catalog'
+import { BiPage } from './pages/Bi'
+import { ReportsPage } from './pages/Reports'
+import { Account, PollPage, RolesAdmin, SettingsAdmin, UsersAdmin } from './pages/Admin'
+
+/** Chặn trang khi thiếu quyền → trang 403 (giống hệ thống gốc) */
+function Need({ module, action = 'view', children }: { module: string; action?: Action; children: ReactNode }) {
+  const { can } = useAuth()
+  return can(module, action) ? <>{children}</> : <Forbidden />
+}
+
+function PurchasingPage() {
+  const { can } = useAuth()
+  const [params] = useSearchParams()
+  const tab = params.get('tab')
+  const document = params.get('document')
+  if (tab === 'quotes' && !can('prices')) return <div className="purchase-restricted"><Icon name="lock_outline_baseline" size={22} /><span>Báo giá chỉ dành cho bộ phận Mua hàng</span></div>
+  if (document && (tab === 'quotes' || tab === 'po')) return <Need module="purchasing"><PurchaseForm key={`${tab}:${document}`} kind={tab === 'quotes' ? 'quote' : 'po'} document={document} /></Need>
+  const cfg = tab === 'po' ? L.purchaseOrders : tab === 'quotes' ? L.quotations : L.purchaseRequests
+  return <Need module={cfg.module}><ListPage cfg={cfg} active={tab === 'po' ? 'PO' : tab === 'quotes' ? 'Báo giá' : 'PR'} /></Need>
+}
+
+function Protected() {
+  const { session, loading } = useAuth()
+  if (loading) return <div className="boot">ALDA đang tải…</div>
+  if (!session) return <Navigate to="/login" replace />
+  // tài khoản do admin tạo: buộc đổi mật khẩu tạm ở lần đăng nhập đầu
+  if (session.user.user_metadata?.must_change_password) return <Navigate to="/recover" replace />
+  return <Layout />
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/recover" element={<Recover />} />
+          <Route element={<Protected />}>
+            <Route index element={<Need module="dashboard"><Dashboard /></Need>} />
+            <Route path="inbox" element={<Need module="my_work"><MyWork /></Need>} />
+            <Route path="viec" element={<Navigate to="/inbox" replace />} />
+            <Route path="chat" element={<Need module="chat"><Chat /></Need>} />
+            <Route path="account" element={<Account />} />
+
+            {/* Bán hàng */}
+            <Route path="sales" element={<Need module="sales"><ListPage cfg={L.salesContracts} active="Hợp đồng" /></Need>} />
+            <Route path="sales/customers" element={<Need module="sales"><ListPage cfg={L.salesCustomers} active="Khách hàng" /></Need>} />
+            <Route path="sales/orders" element={<Need module="sales"><ListPage cfg={L.salesOrders} active="Đơn hàng" /></Need>} />
+
+            {/* Mua hàng */}
+            <Route path="purchasing" element={<PurchasingPage />} />
+            <Route path="purchasing/pr/new" element={<Need module="pr" action="create"><PrForm /></Need>} />
+            <Route path="purchasing/pr/:id" element={<Need module="pr"><PrDetail /></Need>} />
+            <Route path="purchasing/quotes" element={<Navigate to="/purchasing?tab=quotes" replace />} />
+            <Route path="purchasing/quotes/:id" element={<Need module="purchasing"><QuoteDetail /></Need>} />
+            <Route path="purchasing/po" element={<Navigate to="/purchasing?tab=po" replace />} />
+            <Route path="purchasing/po/:id" element={<Need module="purchasing"><PurchaseDetail /></Need>} />
+
+            {/* Sản xuất */}
+            <Route path="orders" element={<Need module="production"><ProjectsPage /></Need>} />
+            <Route path="projects" element={<Navigate to="/orders" replace />} />
+            <Route path="cutting" element={<Need module="cutting"><CuttingPage /></Need>} />
+            <Route path="welding" element={<Need module="welding"><WeldingPage /></Need>} />
+            <Route path="production/welding" element={<Navigate to="/welding" replace />} />
+
+            {/* Kho */}
+            <Route path="warehouse/receipts" element={<Need module="warehouse.in"><ListPage cfg={L.receipts} /></Need>} />
+            <Route path="warehouse/issue" element={<Need module="warehouse.out"><ListPage cfg={L.issues} /></Need>} />
+            <Route path="warehouse/docs/new" element={<Need module="warehouse" action="create"><StockDocForm /></Need>} />
+            <Route path="warehouse/docs/:id" element={<Need module="warehouse"><StockDocument /></Need>} />
+            <Route path="warehouse/counts" element={<Need module="stocktake"><ListPage cfg={L.stocktakes} /></Need>} />
+            <Route path="warehouse/counts/:id" element={<Need module="stocktake"><StockDocument count /></Need>} />
+            <Route path="warehouse/stock" element={<Need module="stock"><StockPage /></Need>} />
+            <Route path="warehouse/stock/:id" element={<Need module="stock"><StockDetail /></Need>} />
+            <Route path="warehouse/trace" element={<Need module="trace"><TracePage /></Need>} />
+            <Route path="warehouse/settings" element={<Need module="warehouse_settings"><WarehouseSettings /></Need>} />
+            <Route path="warehouse/locations" element={<Need module="warehouse"><StockLocations /></Need>} />
+
+            {/* Danh mục */}
+            <Route path="products" element={<Need module="materials.products"><ListPage cfg={L.products} /></Need>} />
+            <Route path="bom" element={<Need module="materials.bom"><BomPage /></Need>} />
+            <Route path="materials" element={<Need module="materials.items"><ListPage cfg={L.materials} /></Need>} />
+            <Route path="materials/:id" element={<Need module="materials.items"><MaterialDetail /></Need>} />
+            <Route path="partners" element={<Need module="materials.partners"><ListPage cfg={L.partners} /></Need>} />
+            <Route path="employees" element={<Need module="hr"><ListPage cfg={L.employees} /></Need>} />
+
+            {/* BI & nội bộ */}
+            <Route path="reports" element={<Need module="reports"><ReportsPage /></Need>} />
+            <Route path="bi" element={<Need module="bi"><BiPage /></Need>} />
+            <Route path="announcements" element={<Need module="comms"><ListPage cfg={L.announcements} /></Need>} />
+            <Route path="poll" element={<Need module="comms"><PollPage /></Need>} />
+            <Route path="binhchon" element={<Navigate to="/poll" replace />} />
+            <Route path="thuong" element={<Need module="rewards"><ListPage cfg={L.rewards} /></Need>} />
+
+            {/* Quản trị */}
+            <Route path="admin/users" element={<Need module="admin"><UsersAdmin /></Need>} />
+            <Route path="admin/roles" element={<Need module="admin"><RolesAdmin /></Need>} />
+            <Route path="admin/audit-log" element={<Need module="audit"><ListPage cfg={L.auditLog} /></Need>} />
+            <Route path="admin/settings" element={<Need module="admin"><SettingsAdmin /></Need>} />
+
+            <Route path="403" element={<Forbidden />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}

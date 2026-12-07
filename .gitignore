@@ -1,0 +1,19 @@
+# deps & build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# env & secrets
+.env
+.env.local
+.env.*.local
+
+# supabase local state / secrets (CLI)
+**/.temp/
+**/.branches/
+supabase/.temp/
+supabase/.branches/
+
+# os
+.DS_Store
+Thumbs.db
