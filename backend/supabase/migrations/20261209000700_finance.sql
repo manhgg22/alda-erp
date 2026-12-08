@@ -385,7 +385,7 @@ begin
   end loop;
   -- đợt bị phụ lục bỏ đi và chưa phát sinh chứng từ
   delete from fin_payment_schedule s where s.project_id = proj and s.source = 'contract'
-    and (s.contract_term_id is null or exists (select 1 from contract_payment_terms t where t.id = s.contract_term_id and t.status = 'cancelled'))
+    and (s.contract_term_id is null or exists (select 1 from contract_payment_terms ct where ct.id = s.contract_term_id and ct.status = 'cancelled'))
     and not exists (select 1 from fin_invoices i where i.term_id = s.id) and not exists (select 1 from fin_payments f where f.term_id = s.id);
   perform fin_apply_milestones(proj);
   return n;

@@ -192,3 +192,27 @@ begin
 
   raise notice 'DONE seed_evidence';
 end $$;
+
+-- 7b. Đợt thanh toán của hợp đồng → sinh lịch thu theo đợt (fin_sync_contract).
+-- Hợp đồng active khoá sửa dòng con → tạm tắt trigger để chèn đợt (chỉ seed demo).
+begin;
+set local session_replication_role = replica;
+do $$
+declare ct1 uuid; ct2 uuid;
+begin
+  select id into ct1 from sales_contracts where code='HD-2612-0001';
+  select id into ct2 from sales_contracts where code='HD-2612-0002';
+  if ct1 is not null and not exists(select 1 from contract_payment_terms where contract_id=ct1) then
+    insert into contract_payment_terms(contract_id,seq,name,percent,amount,trigger_event,trigger_note,due_days) values
+     (ct1,1,'Tạm ứng khi ký hợp đồng',30,195000000,'contract_signed','Trong 3 ngày sau ký',3),
+     (ct1,2,'Thanh toán trước khi giao',70,455000000,'before_delivery','Trước khi giao hàng',0);
+  end if;
+  if ct2 is not null and not exists(select 1 from contract_payment_terms where contract_id=ct2) then
+    insert into contract_payment_terms(contract_id,seq,name,percent,amount,trigger_event,trigger_note,due_days) values
+     (ct2,1,'Tạm ứng khi ký hợp đồng',25,89375000,'contract_signed','Trong 5 ngày sau ký',5),
+     (ct2,2,'Thanh toán trước khi giao',75,268125000,'before_delivery','Trước khi giao hàng',0);
+  end if;
+end $$;
+set local session_replication_role = default;
+select c.code, fin_sync_contract(c.id) from sales_contracts c where c.status='active';
+commit;
