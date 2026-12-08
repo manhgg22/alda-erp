@@ -61,7 +61,10 @@ function Detail({ id }: { id: string }) {
   })
   const remove = () => run(async () => {
     if (!window.confirm(`Xoá phiếu nháp ${d.code}?`)) return
-    await qcRpc('qc_inspection_delete_draft', { p_id: id }); nav('/qc')
+    await qcRpc('qc_inspection_delete_draft', { p_id: id })
+    // dọn tệp trên storage (policy chỉ cho xoá khi dòng qc_files đã mất, và chỉ tệp của chính mình)
+    if (d.files.length) await supabase.storage.from('qc-files').remove(d.files.map((f: Any) => f.path))
+    nav('/qc')
   })
   const replace = () => run(async () => {
     if (!window.confirm(`Lập phiếu thay thế cho ${d.code}? Phiếu cũ chỉ bị thay khi phiếu mới được chốt.`)) return
