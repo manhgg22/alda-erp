@@ -21,6 +21,7 @@ export const MENU: MenuItem[] = [
       { label: 'Báo công đoạn (xưởng)', path: '/xuong', module: 'mfg' },
     ],
   },
+  { label: 'Chất lượng (QC)', icon: 'tasks', path: '/qc', module: 'qc' },
   {
     label: 'Kỹ thuật', icon: 'engineering', children: [
       { label: 'Định mức BOM', path: '/engineering/bom', module: 'engineering' },
@@ -91,6 +92,7 @@ export const MODULES: { id: string; name: string }[] = [
   { id: 'rewards', name: 'Khen thưởng' }, { id: 'audit', name: 'Nhật ký kiểm toán' },
   { id: 'engineering', name: 'Kỹ thuật (BOM, quy trình)' }, { id: 'drawings', name: 'Bản vẽ kỹ thuật' }, { id: 'mfg', name: 'Lệnh sản xuất' }, { id: 'mfg.report', name: 'Báo công đoạn tại xưởng' },
   { id: 'erp', name: 'ERPNext (nhúng — sổ gốc)' }, { id: 'finance', name: 'Tài chính – Kế toán' },
+  { id: 'qc', name: 'Chất lượng (QC)' }, { id: 'qc.final', name: 'QC: kiểm đầu vào / cuối cùng' }, { id: 'qc.cost', name: 'QC: chi phí NCR' },
 ]
 
 export const ACTIONS: { id: string; name: string }[] = [

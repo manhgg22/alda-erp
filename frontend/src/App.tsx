@@ -26,6 +26,8 @@ import { BomPage } from './pages/Catalog'
 import { RoutingPage } from './pages/Engineering'
 import { DrawingsPage } from './pages/Drawings'
 import { ShopFloorPage, WorkOrdersPage } from './pages/Mfg'
+import { QcPage } from './pages/Qc'
+import { QcInspectionPage } from './pages/QcInspection'
 import { BiPage } from './pages/Bi'
 import { ErpFrame } from './pages/Erp'
 import { AgingPage, InvoiceDetailPage, InvoicesPage, PaymentDetailPage, PaymentFormPage, PaymentsPage, SchedulePage } from './pages/Finance'
@@ -104,6 +106,10 @@ export default function App() {
             <Route path="production/welding" element={<Navigate to="/welding" replace />} />
             <Route path="mfg" element={<Need module="mfg"><WorkOrdersPage /></Need>} />
             <Route path="xuong" element={<Need module="mfg"><ShopFloorPage /></Need>} />
+
+            {/* Chất lượng */}
+            <Route path="qc" element={<Need module="qc"><QcPage /></Need>} />
+            <Route path="qc/:id" element={<Need module="qc"><QcInspectionPage /></Need>} />
 
             {/* Kỹ thuật */}
             <Route path="engineering/bom" element={<Need module="engineering"><BomPage /></Need>} />

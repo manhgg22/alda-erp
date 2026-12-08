@@ -24,3 +24,8 @@ gobot/.session/
 gobot/logs/
 gobot/**/*.png
 gobot/data/
+
+# Hermes cá nhân — không commit
+.hermes.md
+.hermes/
+hermes/
