@@ -39,6 +39,14 @@ export const MENU: MenuItem[] = [
     ],
   },
   {
+    label: 'Tài chính', icon: 'chart', children: [
+      { label: 'Hoá đơn', path: '/finance/invoices', module: 'finance' },
+      { label: 'Thanh toán', path: '/finance/payments', module: 'finance' },
+      { label: 'Lịch thu theo đợt', path: '/finance/schedule', module: 'finance' },
+      { label: 'Công nợ & tuổi nợ', path: '/finance/aging', module: 'finance' },
+    ],
+  },
+  {
     label: 'Danh mục', icon: 'catalog', children: [
       { label: 'Thành phẩm', path: '/products', module: 'materials.products' },
       { label: 'Định mức BOM', path: '/bom', module: 'materials.bom' },
@@ -81,7 +89,7 @@ export const MODULES: { id: string; name: string }[] = [
   { id: 'catalog', name: 'Danh mục' }, { id: 'hr', name: 'Nhân sự' }, { id: 'bi', name: 'Báo cáo & BI' },
   { id: 'rewards', name: 'Khen thưởng' }, { id: 'audit', name: 'Nhật ký kiểm toán' },
   { id: 'engineering', name: 'Kỹ thuật (BOM, quy trình)' }, { id: 'mfg', name: 'Lệnh sản xuất' }, { id: 'mfg.report', name: 'Báo công đoạn tại xưởng' },
-  { id: 'erp', name: 'ERPNext (nhúng — sổ gốc)' },
+  { id: 'erp', name: 'ERPNext (nhúng — sổ gốc)' }, { id: 'finance', name: 'Tài chính – Kế toán' },
 ]
 
 export const ACTIONS: { id: string; name: string }[] = [

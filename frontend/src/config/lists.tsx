@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
-import { fmtDate } from '../lib/format'
+import { fmtDate, fmtMoney } from '../lib/format'
 import { Badge } from '../components/ui'
 import type { ListConfig, Row } from '../components/ListPage'
+import {
+  DIRECTION_LABEL, Erp, FinBadge, INVOICE_DOCTYPE, INVOICE_STATUS, KIND_LABEL, METHOD_LABEL, PAYMENT_STATUS,
+  loadInvoices, loadPayments, statusLabel, statusOptions, sum, type Kind,
+} from '../lib/finance'
 
 /* ===================== BÁN HÀNG ===================== */
 const salesTabs = [
@@ -383,3 +387,88 @@ function ApproveButtons({ fn, id, module, reload }: { fn: string; id: string; mo
   </>
 }
 
+/* ===================== TÀI CHÍNH ===================== */
+const finInvoiceTabs = [
+  { label: 'Tất cả', to: '/finance/invoices' },
+  { label: 'Bán ra (AR)', to: '/finance/invoices?kind=sales' },
+  { label: 'Mua vào (AP)', to: '/finance/invoices?kind=purchase' },
+]
+export const finPaymentTabs = [
+  { label: 'Phiếu thu/chi', to: '/finance/payments' },
+  { label: 'Lịch thu theo đợt', to: '/finance/schedule' },
+]
+
+// Còn nợ của hoá đơn đã huỷ / đang chờ ERPNext không được cộng (RPC trả 0 hoặc null)
+const owed = (rows: Row[], kind: Kind) => fmtMoney(sum(rows.filter((r) => r.kind === kind), 'outstanding'))
+
+function finInvoices(kinds: Kind[]): ListConfig {
+  return {
+    crumb: ['Tài chính', 'Hoá đơn'], module: 'finance', source: 'fin_invoices', readOnly: true,
+    ownerScopes: false, selectable: false, filteredKpis: true, tabs: finInvoiceTabs,
+    searchKeys: ['code', 'erp_name', 'party_name', 'project_code', 'bill_no'], order: { col: 'posting_date' },
+    loadRows: async () => (await Promise.all(kinds.map(loadInvoices))).flat(),
+    rowPath: (r) => `/finance/invoices/${r.kind}/${encodeURIComponent(r.id)}`,
+    emptyText: 'Chưa có hoá đơn',
+    filters: [
+      { key: 'status', label: 'Mọi trạng thái', options: statusOptions(INVOICE_STATUS, ['unpaid', 'partial', 'overdue', 'paid', 'posting', 'failed', 'cancelling', 'cancelled']) },
+      { key: 'debt', label: 'Mọi công nợ', options: [{ value: 'open', label: 'Còn nợ' }, { value: 'none', label: 'Không còn nợ' }] },
+    ],
+    kpis: [
+      ...(kinds.includes('sales') ? [{ label: 'Còn phải thu', icon: '↓', tone: 'green', count: (r: Row[]) => owed(r, 'sales') }] : []),
+      ...(kinds.includes('purchase') ? [{ label: 'Còn phải trả', icon: '↑', tone: 'amber', count: (r: Row[]) => owed(r, 'purchase') }] : []),
+      { label: 'Hoá đơn quá hạn', icon: '⏰', tone: 'red', count: (r) => r.filter((x) => x.status === 'overdue').length },
+      { label: 'ERPNext từ chối', icon: '⊘', tone: 'red', count: (r) => r.filter((x) => x.status === 'failed').length },
+    ],
+    columns: [
+      { key: 'code', label: 'Số trên web', type: 'code', width: 130 },
+      { key: 'erp_name', label: 'Chứng từ ERPNext', width: 180, render: (r) => <Erp doctype={INVOICE_DOCTYPE[r.kind as Kind]} name={r.erp_name} /> },
+      ...(kinds.length > 1 ? [{ key: 'kind', label: 'Loại', width: 120, value: (r: Row) => KIND_LABEL[r.kind as Kind] }] : []),
+      { key: 'party_name', label: 'Đối tác', width: 220 },
+      { key: 'project_code', label: 'Mã đơn', width: 110 },
+      { key: 'posting_date', label: 'Ngày', type: 'date', width: 110 },
+      { key: 'due_date', label: 'Hạn', type: 'date', width: 110 },
+      { key: 'grand_total', label: 'Tổng tiền', type: 'money', align: 'right' },
+      { key: 'outstanding', label: 'Còn nợ', type: 'money', align: 'right' },
+      { key: 'status', label: 'Trạng thái', width: 180, value: (r) => statusLabel(INVOICE_STATUS, r.status), render: (r) => <FinBadge map={INVOICE_STATUS} value={r.status} /> },
+      { key: 'bill_no', label: 'Số HĐ GTGT', width: 120 },
+    ],
+  }
+}
+export const finInvoicesAll = finInvoices(['sales', 'purchase'])
+export const finInvoicesSales = finInvoices(['sales'])
+export const finInvoicesPurchase = finInvoices(['purchase'])
+
+const posted = (rows: Row[], direction: string) => fmtMoney(sum(rows.filter((r) => r.direction === direction && r.status === 'posted'), 'amount'))
+
+export const finPayments: ListConfig = {
+  crumb: ['Tài chính', 'Thanh toán'], module: 'finance', source: 'fin_payments', readOnly: true,
+  ownerScopes: false, selectable: false, filteredKpis: true, tabs: finPaymentTabs,
+  searchKeys: ['code', 'erp_name', 'party_name', 'project_code', 'reference_no'], order: { col: 'paid_date' },
+  loadRows: loadPayments,
+  rowPath: (r) => `/finance/payments/${encodeURIComponent(r.id)}`,
+  createPath: '/finance/payments/new', createLabel: 'Lập phiếu',
+  emptyText: 'Chưa có phiếu thu/chi',
+  filters: [
+    { key: 'direction', label: 'Thu và chi', options: [{ value: 'receive', label: 'Phiếu thu' }, { value: 'pay', label: 'Phiếu chi' }] },
+    { key: 'status', label: 'Mọi trạng thái', options: statusOptions(PAYMENT_STATUS) },
+  ],
+  kpis: [
+    { label: 'Đã thu', icon: '↓', tone: 'green', count: (r) => posted(r, 'receive') },
+    { label: 'Đã chi', icon: '↑', tone: 'amber', count: (r) => posted(r, 'pay') },
+    { label: 'Chờ ghi sổ', icon: '⏳', tone: 'violet', count: (r) => r.filter((x) => x.status === 'posting').length },
+    { label: 'ERPNext từ chối', icon: '⊘', tone: 'red', count: (r) => r.filter((x) => x.status === 'failed').length },
+  ],
+  columns: [
+    { key: 'code', label: 'Số phiếu', type: 'code', width: 130 },
+    { key: 'erp_name', label: 'Chứng từ ERPNext', width: 180, render: (r) => <Erp doctype="Payment Entry" name={r.erp_name} /> },
+    { key: 'direction', label: 'Loại', width: 110, value: (r) => DIRECTION_LABEL[r.direction] },
+    { key: 'party_name', label: 'Đối tác', width: 220 },
+    { key: 'project_code', label: 'Mã đơn', width: 110 },
+    { key: 'paid_date', label: 'Ngày', type: 'date', width: 110 },
+    { key: 'amount', label: 'Số tiền', type: 'money', align: 'right' },
+    { key: 'unallocated', label: 'Chưa cấn trừ', type: 'money', align: 'right' },
+    { key: 'method', label: 'Hình thức', width: 120, value: (r) => METHOD_LABEL[r.method] ?? r.method },
+    { key: 'reference_no', label: 'Số GD / UNC', width: 140 },
+    { key: 'status', label: 'Trạng thái', width: 180, value: (r) => statusLabel(PAYMENT_STATUS, r.status), render: (r) => <FinBadge map={PAYMENT_STATUS} value={r.status} /> },
+  ],
+}
