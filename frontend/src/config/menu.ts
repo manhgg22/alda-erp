@@ -9,6 +9,7 @@ export interface MenuItem {
 
 export const MENU: MenuItem[] = [
   { label: 'Tổng quan', icon: 'dashboard', path: '/', module: 'dashboard' },
+  { label: 'Ban giám đốc', icon: 'chart', path: '/ceo', module: 'ceo_dashboard' },
   { label: 'Việc của tôi', icon: 'tasks', path: '/inbox', module: 'my_work' },
   { label: 'Chat nội bộ', icon: 'chat', path: '/chat', module: 'chat' },
   {
@@ -20,6 +21,7 @@ export const MENU: MenuItem[] = [
       { label: 'Khách hàng', path: '/sales/customers', module: 'sales' },
     ],
   },
+  { label: 'Cổng khách B2B', icon: 'comms', path: '/b2b', module: 'portal' },
   {
     label: 'Sản xuất', icon: 'factory', children: [
       { label: 'Quản lý dự án', path: '/orders', module: 'production' },
@@ -101,6 +103,7 @@ export const MODULES: { id: string; name: string }[] = [
   { id: 'engineering', name: 'Kỹ thuật (BOM, quy trình)' }, { id: 'drawings', name: 'Bản vẽ kỹ thuật' }, { id: 'mfg', name: 'Lệnh sản xuất' }, { id: 'mfg.report', name: 'Báo công đoạn tại xưởng' },
   { id: 'erp', name: 'ERPNext (nhúng — sổ gốc)' }, { id: 'finance', name: 'Tài chính – Kế toán' },
   { id: 'qc', name: 'Chất lượng (QC)' }, { id: 'qc.final', name: 'QC: kiểm đầu vào / cuối cùng' }, { id: 'qc.cost', name: 'QC: chi phí NCR' },
+  { id: 'ceo_dashboard', name: 'Dashboard Ban giám đốc' }, { id: 'portal', name: 'Cổng khách B2B' },
 ]
 
 export const ACTIONS: { id: string; name: string }[] = [

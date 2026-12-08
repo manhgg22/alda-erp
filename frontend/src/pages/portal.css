@@ -1,0 +1,26 @@
+/* Cổng B2B (phía ALDA) + Dashboard Ban giám đốc */
+.ceo-section { min-width: 0; }
+.ceo-section h4 { margin: 16px 0 4px; font-size: 13px; }
+.ceo-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.ceo-kpi { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); }
+a.ceo-kpi:hover { background: var(--hover); }
+.ceo-bars .bar-row { grid-template-columns: minmax(90px, 180px) 1fr minmax(70px, auto); }
+.ceo-table { width: 100%; font-size: 13px; }
+
+.b2b-split { display: grid; grid-template-columns: 340px 1fr; height: calc(100vh - 190px); min-height: 420px; }
+.b2b-list { border-right: 1px solid var(--line); overflow: auto; min-height: 0; }
+.b2b-item { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: none; padding: 10px 14px; cursor: pointer; color: var(--text); }
+.b2b-item.active { background: var(--blue-50); }
+.b2b-item.waiting { box-shadow: inset 3px 0 0 var(--amber); }
+.b2b-thread { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.b2b-thread-head { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.b2b-thread .bubble { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+.b2b-reply { display: grid; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+.b2b-reply textarea { width: 100%; resize: vertical; }
+.b2b-table { width: 100%; }
+
+@media (max-width: 800px) {
+  .b2b-split { grid-template-columns: 1fr; height: auto; }
+  .b2b-list { border-right: 0; max-height: 45vh; }
+  .b2b-thread { min-height: 60vh; }
+}

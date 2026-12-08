@@ -35,6 +35,8 @@ import { ContractDetailPage, CustomerDetailPage, CustomerList, OrderDetailPage, 
 import { ErpFrame } from './pages/Erp'
 import { AgingPage, InvoiceDetailPage, InvoicesPage, PaymentDetailPage, PaymentFormPage, PaymentsPage, SchedulePage } from './pages/Finance'
 import { ReportsPage } from './pages/Reports'
+import { CeoDashboardPage } from './pages/CeoDashboard'
+import { B2bPortalPage } from './pages/B2bPortal'
 import { Account, PollPage, RolesAdmin, SettingsAdmin, UsersAdmin } from './pages/Admin'
 
 /** Chặn trang khi thiếu quyền → trang 403 (giống hệ thống gốc) */
@@ -91,6 +93,10 @@ export default function App() {
             <Route path="sales/orders/:id" element={<Need module="sales"><OrderDetailPage /></Need>} />
             <Route path="sales/customers" element={<Need module="sales"><CustomerList /></Need>} />
             <Route path="sales/customers/:id" element={<Need module="sales"><CustomerDetailPage /></Need>} />
+
+            {/* Ban giám đốc & Cổng khách B2B (phía ALDA) */}
+            <Route path="ceo" element={<Need module="ceo_dashboard"><CeoDashboardPage /></Need>} />
+            <Route path="b2b" element={<Need module="portal"><B2bPortalPage /></Need>} />
 
             {/* Mua hàng */}
             <Route path="purchasing" element={<PurchasingPage />} />
