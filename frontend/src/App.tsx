@@ -24,6 +24,7 @@ import { StockLocations } from './pages/StockLocations'
 import { CuttingPage, ProjectsPage, WeldingPage } from './pages/Production'
 import { BomPage } from './pages/Catalog'
 import { RoutingPage } from './pages/Engineering'
+import { DrawingsPage } from './pages/Drawings'
 import { ShopFloorPage, WorkOrdersPage } from './pages/Mfg'
 import { BiPage } from './pages/Bi'
 import { ErpFrame } from './pages/Erp'
@@ -107,6 +108,7 @@ export default function App() {
             {/* Kỹ thuật */}
             <Route path="engineering/bom" element={<Need module="engineering"><BomPage /></Need>} />
             <Route path="engineering/routing" element={<Need module="engineering"><RoutingPage /></Need>} />
+            <Route path="engineering/drawings" element={<Need module="drawings"><DrawingsPage /></Need>} />
 
             {/* Kho */}
             <Route path="warehouse/receipts" element={<Need module="warehouse.in"><ListPage cfg={L.receipts} /></Need>} />
