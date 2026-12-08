@@ -156,4 +156,13 @@ wsl -d Ubuntu-24.04 node -e "const n=require('net');n.createServer(c=>{const u=n
   psql -d alda_test -f backend/test/00_supabase_stub.sql
   for f in backend/supabase/migrations/*.sql; do psql -d alda_test -v ON_ERROR_STOP=1 -f "$f"; done
   psql -d alda_test -f backend/test/10_rls_business_tests.sql
+  psql -d alda_test -f backend/test/20_erpnext_bridge_tests.sql   # cầu nối ERPNext (tự kiểm, dừng nếu sai)
   ```
+
+## 9. ERPNext 16 — sổ kho, giá vốn, BOM (phương án C · Hướng 2)
+
+Repo là nơi thao tác; **ERPNext 16 giữ sổ gốc** tồn kho + giá vốn + BOM/Work Order + kế toán. Bấm "Ghi sổ" phiếu kho ở repo → `bridge/` tạo chứng từ ERPNext → sổ kho ERPNext chép ngược về `stock_ledger` (báo cáo cũ vẫn chạy).
+
+- Dựng ERPNext: `erpnext/compose.yml` (cổng 8080)
+- Cầu nối, cài đặt & demo: [bridge/README.md](bridge/README.md)
+- Migration: `backend/supabase/migrations/20261209000100_erpnext_bridge.sql`

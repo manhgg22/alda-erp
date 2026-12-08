@@ -5,9 +5,10 @@ import { useAuth } from '../lib/auth'
 import { fmtDate, fmtDateTime, fmtNum, todayVN } from '../lib/format'
 import { Badge, Empty, ErrorBox, Field, Modal, PageHeader, Tabs } from '../components/ui'
 import { Icon } from '../config/icons'
+import { ErpStatus } from '../components/ErpStatus'
 
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
-interface DocLine { id?: string; material_id: string; qty: number; lot_no: string; heat_no: string; serial_no: string; from_bin_id?: string | null; to_bin_id?: string | null; note?: string | null; _label?: string; _unit?: string }
+interface DocLine { id?: string; material_id: string; qty: number; lot_no: string; heat_no: string; serial_no: string; from_bin_id?: string | null; to_bin_id?: string | null; note?: string | null; po_line_id?: string | null; _label?: string; _unit?: string; _remaining?: number }
 
 /* ======================= PHIẾU KHO ======================= */
 export function StockDocForm() {
@@ -20,6 +21,7 @@ export function StockDocForm() {
   const [whs, setWhs] = useState<Any[]>([])
   const [partners, setPartners] = useState<Any[]>([])
   const [projects, setProjects] = useState<Any[]>([])
+  const [pos, setPos] = useState<Any[]>([]) // PO đã gửi NCC, chờ nhận hàng (không có giá)
   const [q, setQ] = useState('')
   const [hits, setHits] = useState<Any[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -39,6 +41,8 @@ export function StockDocForm() {
       if (failure) throw failure
       if (!live) return
       setWhs(w.data || []); setPartners(p.data || []); setProjects(pr.data || [])
+      const po = await supabase.rpc('po_receivable', {})
+      if (!po.error && live) setPos(po.data || [])
       if (id) {
         const [head, detail] = await Promise.all([supabase.from('stock_docs').select('*').eq('id', id).single(), supabase.from('stock_doc_lines').select('*, material:materials(code,name,unit:units(code))').eq('doc_id', id)])
         if (head.error || detail.error) throw head.error || detail.error
@@ -61,6 +65,15 @@ export function StockDocForm() {
   }, [q])
 
   const set = (k: string, v: unknown) => setDoc((d: Any) => ({ ...d, [k]: v }))
+  const po = pos.find((p) => p.id === doc.po_id)
+  /** Chọn PO: bên giao = NCC của PO, kho nhận = kho của PO, nạp các dòng còn thiếu (giá lấy từ PO bên ERPNext, thủ kho không cần nhập giá) */
+  function pickPo(poId: string) {
+    const p = pos.find((x) => x.id === poId)
+    setDoc((d: Any) => ({ ...d, po_id: poId || null, ...(p ? { partner_id: p.supplier_id, to_warehouse_id: d.to_warehouse_id || p.warehouse_id, reason: d.reason || `Nhập hàng theo ${p.code}` } : {}) }))
+    if (p) setLines(p.lines.filter((l: Any) => l.remaining > 0).map((l: Any) => ({ material_id: l.material_id, qty: l.remaining, lot_no: '', heat_no: '', serial_no: '',
+      po_line_id: l.po_line_id, _label: `${l.code} · ${l.name}`, _unit: l.unit, _remaining: l.remaining })))
+    else setLines((s) => s.map((l) => ({ ...l, po_line_id: null, _remaining: undefined })))
+  }
   const title = { receipt: 'Phiếu nhập kho', issue: 'Phiếu xuất kho', transfer: 'Phiếu điều chuyển' }[doc.doc_type as string]
 
   async function save(): Promise<string | null> {
@@ -72,13 +85,14 @@ export function StockDocForm() {
     const head = {
       doc_type: doc.doc_type, doc_date: doc.doc_date, from_warehouse_id: doc.from_warehouse_id || null, to_warehouse_id: doc.to_warehouse_id || null,
       partner_id: doc.partner_id || null, project_id: doc.project_id || null, reason: doc.reason || null,
+      po_id: doc.doc_type === 'receipt' ? doc.po_id || null : null,
       giver_name: doc.giver_name || null, receiver_name: doc.receiver_name || null, note: doc.note || null,
     }
     saving.current = true; setBusy(true)
     try {
       const stableLines = lines.map(l => ({ ...l, id: l.id || crypto.randomUUID() }))
       const { data, error } = await supabase.rpc('save_stock_draft', { p_id: documentId.current, p_head: head, p_expected_updated_at: doc.updated_at || null,
-        p_lines: stableLines.map(l => ({ id: l.id, material_id: l.material_id, qty: l.qty, lot_no: l.lot_no || null, heat_no: l.heat_no || null, serial_no: l.serial_no || null, from_bin_id: l.from_bin_id || null, to_bin_id: l.to_bin_id || null, note: l.note || null })) })
+        p_lines: stableLines.map(l => ({ id: l.id, material_id: l.material_id, qty: l.qty, lot_no: l.lot_no || null, heat_no: l.heat_no || null, serial_no: l.serial_no || null, from_bin_id: l.from_bin_id || null, to_bin_id: l.to_bin_id || null, note: l.note || null, po_line_id: l.po_line_id || null })) })
       if (error) throw error
       setLines(stableLines); setDoc(data); return data.id
     } catch (e) { setError(translateError((e as Error).message)); return null }
@@ -102,6 +116,7 @@ export function StockDocForm() {
     <div className="page form-page">
       <PageHeader crumb={['Kho', title, doc.doc_no ?? 'Tạo mới']} title={`${title} ${doc.doc_no ?? ''}`} actions={doc.id && <Badge value={doc.status} />} />
       <ErrorBox error={error} />
+      <ErpStatus status={doc.status} doctype={doc.erp_doctype} name={doc.erp_name} error={doc.erp_error} />
       <section className="panel pad">
         <div className="form-row">
           {!doc.id && <Field label="Loại phiếu"><select value={doc.doc_type} onChange={(e) => set('doc_type', e.target.value)}>
@@ -111,8 +126,11 @@ export function StockDocForm() {
             <option value="">— Chọn —</option>{whs.map((w) => <option key={w.id} value={w.id}>{w.code} · {w.name}</option>)}</select></Field>}
           {showTo && <Field label="Kho nhận" required><select disabled={!editable} value={doc.to_warehouse_id ?? ''} onChange={(e) => set('to_warehouse_id', e.target.value)}>
             <option value="">— Chọn —</option>{whs.map((w) => <option key={w.id} value={w.id}>{w.code} · {w.name}</option>)}</select></Field>}
+          {doc.doc_type === 'receipt' && (pos.length > 0 || doc.po_id) && <Field label="Nhập theo PO"><select disabled={!editable} value={doc.po_id ?? ''} onChange={(e) => pickPo(e.target.value)}>
+            <option value="">— Không theo PO —</option>{pos.map((p) => <option key={p.id} value={p.id}>{p.code} · {p.supplier_name}{p.expected_date ? ` · hẹn ${fmtDate(p.expected_date)}` : ''}</option>)}
+            {doc.po_id && !po && <option value={doc.po_id}>PO đã chọn</option>}</select></Field>}
           {doc.doc_type !== 'transfer' && <Field label={doc.doc_type === 'receipt' ? 'Bên giao (NCC)' : 'Bên nhận (khách hàng)'}>
-            <select disabled={!editable} value={doc.partner_id ?? ''} onChange={(e) => set('partner_id', e.target.value)}>
+            <select disabled={!editable || !!doc.po_id} value={doc.partner_id ?? ''} onChange={(e) => set('partner_id', e.target.value)}>
               <option value="">— Không —</option>{partners.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>}
           <Field label="Dự án"><select disabled={!editable} value={doc.project_id ?? ''} onChange={(e) => set('project_id', e.target.value)}>
             <option value="">— Không —</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.code} · {p.name}</option>)}</select></Field>
@@ -129,11 +147,12 @@ export function StockDocForm() {
           {hits.length > 0 && <div className="combo-list">{hits.map((m) => <button key={m.id} onClick={() => {
             setLines((s) => [...s, { material_id: m.id, qty: 1, lot_no: '', heat_no: '', serial_no: '', _label: `${m.code} · ${m.name}`, _unit: m.unit?.code }]); setQ('')
           }}>{m.code} · {m.name}</button>)}</div>}</div>}
-        {lines.length > 0 && <table className="mt"><thead><tr><th>#</th><th>Vật tư</th><th>ĐVT</th><th className="right">SL</th><th>Số lô</th><th>Heat</th><th>Serial</th>{editable && <th />}</tr></thead>
+        {lines.length > 0 && <table className="mt"><thead><tr><th>#</th><th>Vật tư</th><th>ĐVT</th><th className="right">SL</th>{doc.po_id && <th className="right">PO còn</th>}<th>Số lô</th><th>Heat</th><th>Serial</th>{editable && <th />}</tr></thead>
           <tbody>{lines.map((l, i) => {
             const upd = (p: Partial<DocLine>) => setLines((s) => s.map((x, j) => (j === i ? { ...x, ...p } : x)))
             return <tr key={i}><td>{i + 1}</td><td>{l._label}</td><td>{l._unit}</td>
               <td className="right"><input className="num" type="number" min={0} disabled={!editable} value={l.qty} onChange={(e) => upd({ qty: Number(e.target.value) })} /></td>
+              {doc.po_id && <td className="right muted">{l.po_line_id ? fmtNum(l._remaining ?? po?.lines.find((x: Any) => x.po_line_id === l.po_line_id)?.remaining) : 'ngoài PO'}</td>}
               <td><input disabled={!editable} value={l.lot_no} onChange={(e) => upd({ lot_no: e.target.value })} /></td>
               <td><input disabled={!editable} value={l.heat_no} onChange={(e) => upd({ heat_no: e.target.value })} /></td>
               <td><input disabled={!editable} value={l.serial_no} onChange={(e) => upd({ serial_no: e.target.value })} /></td>
@@ -200,7 +219,7 @@ export function StocktakeDetail() {
   }
   async function close() {
     if (busy) return
-    if (!window.confirm('Chốt kiểm kê? Chênh lệch sẽ được ghi vào sổ kho và không sửa được nữa.')) return
+    if (!window.confirm('Chốt kiểm kê? Chênh lệch sẽ được gửi sang ERPNext ghi sổ và không sửa được nữa.')) return
     setBusy(true); setError(null)
     try {
       const { error } = await supabase.rpc('close_stocktake', { p_id: id })
@@ -211,11 +230,12 @@ export function StocktakeDetail() {
   }
 
   if (!st) return error ? <div className="page"><ErrorBox error={error} /><button className="btn" onClick={load}>Thử lại</button></div> : <div className="loading">Đang tải…</div>
-  const open = !['closed', 'cancelled'].includes(st.status)
+  const open = !['closed', 'cancelled', 'posting'].includes(st.status)
   return (
     <div className="page">
       <PageHeader crumb={['Kho', 'Kiểm kê', st.doc_no]} title={`Kiểm kê ${st.doc_no} · ${st.warehouse?.name}`} actions={<Badge value={st.status} />} />
       <ErrorBox error={error} />
+      <ErpStatus status={st.status} doctype={st.erp_doctype} name={st.erp_name} error={st.erp_error} />
       <div className="panel">
         <div className="toolbar">
           <span className="muted small">Ngày {fmtDate(st.doc_date)} · Người kiểm: {st.counter_name ?? '—'}</span><span className="spacer" />

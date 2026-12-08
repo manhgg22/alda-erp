@@ -23,7 +23,10 @@ import { MaterialDetail } from './pages/MaterialDetail'
 import { StockLocations } from './pages/StockLocations'
 import { CuttingPage, ProjectsPage, WeldingPage } from './pages/Production'
 import { BomPage } from './pages/Catalog'
+import { RoutingPage } from './pages/Engineering'
+import { ShopFloorPage, WorkOrdersPage } from './pages/Mfg'
 import { BiPage } from './pages/Bi'
+import { ErpFrame } from './pages/Erp'
 import { ReportsPage } from './pages/Reports'
 import { Account, PollPage, RolesAdmin, SettingsAdmin, UsersAdmin } from './pages/Admin'
 
@@ -87,6 +90,12 @@ export default function App() {
             <Route path="cutting" element={<Need module="cutting"><CuttingPage /></Need>} />
             <Route path="welding" element={<Need module="welding"><WeldingPage /></Need>} />
             <Route path="production/welding" element={<Navigate to="/welding" replace />} />
+            <Route path="mfg" element={<Need module="mfg"><WorkOrdersPage /></Need>} />
+            <Route path="xuong" element={<Need module="mfg"><ShopFloorPage /></Need>} />
+
+            {/* Kỹ thuật */}
+            <Route path="engineering/bom" element={<Need module="engineering"><BomPage /></Need>} />
+            <Route path="engineering/routing" element={<Need module="engineering"><RoutingPage /></Need>} />
 
             {/* Kho */}
             <Route path="warehouse/receipts" element={<Need module="warehouse.in"><ListPage cfg={L.receipts} /></Need>} />
@@ -112,6 +121,7 @@ export default function App() {
             {/* BI & nội bộ */}
             <Route path="reports" element={<Need module="reports"><ReportsPage /></Need>} />
             <Route path="bi" element={<Need module="bi"><BiPage /></Need>} />
+            <Route path="erp" element={<Need module="erp"><ErpFrame /></Need>} />
             <Route path="announcements" element={<Need module="comms"><ListPage cfg={L.announcements} /></Need>} />
             <Route path="poll" element={<Need module="comms"><PollPage /></Need>} />
             <Route path="binhchon" element={<Navigate to="/poll" replace />} />

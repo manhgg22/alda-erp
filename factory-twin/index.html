@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xưởng ALDA Digital Twin</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="view">
+      <div id="canvas-host"></div>
+      <div id="hud">
+        <div id="clock">Ngày 1 · 0:00</div>
+        <div class="row">
+          <button id="play" class="btn primary" aria-label="Chạy / dừng">▶ Chạy</button>
+          <label class="sel">Tốc độ
+            <select id="speed">
+              <option value="0.5">0.5 giờ/giây</option>
+              <option value="2" selected>2 giờ/giây</option>
+              <option value="8">8 giờ/giây (1 ngày/giây)</option>
+              <option value="24">3 ngày/giây</option>
+            </select>
+          </label>
+          <button id="view2d" class="btn">Nhìn từ trên</button>
+          <button id="labels" class="btn">Ẩn nhãn</button>
+          <span id="scanctl" hidden>
+            <button id="scanToggle" class="btn">Ẩn bản quét 3D</button>
+            <button id="cadToggle" class="btn">Ẩn khối CAD</button>
+            <label class="sel">Độ rõ quét <input id="scanOpacity" type="range" min="0.15" max="1" step="0.05" value="1" /></label>
+          </span>
+        </div>
+        <input id="time" type="range" min="0" max="100" step="0.05" value="0" aria-label="Thời điểm mô phỏng" />
+      </div>
+      <div id="info" hidden></div>
+    </main>
+    <aside id="panel">
+      <header>
+        <h1>Xưởng ALDA — Digital Twin</h1>
+        <p class="sub">Bản sơ bộ dựng từ CAD mặt bằng cũ + sơ đồ vẽ tay + bảng bấm giờ. Chưa có scan 3D / video.</p>
+      </header>
+
+      <section>
+        <h2>Kịch bản</h2>
+        <select id="scenario"></select>
+        <div class="grid2">
+          <label>Đơn/ngày <input id="p-rate" type="number" min="0.1" max="3" step="0.1" /></label>
+          <label>Seed <input id="p-seed" type="number" min="1" step="1" /></label>
+          <label>Cẩu nhịp B <input id="p-craneB" type="number" min="1" max="3" step="1" /></label>
+          <label>Vị trí thử áp <input id="p-test" type="number" min="1" max="5" step="1" /></label>
+          <label>Vị trí phụ kiện <input id="p-pk" type="number" min="1" max="4" step="1" /></label>
+          <label>Tổ gá/hàn <input id="p-ga" type="number" min="1" max="6" step="1" /></label>
+          <label>Móc + hạ mỗi lượt cẩu (giờ) <input id="p-hook" type="number" min="0" max="3" step="0.1" /></label>
+        </div>
+        <button id="rerun" class="btn primary wide">Chạy lại mô phỏng</button>
+      </section>
+
+      <section>
+        <h2>Kết quả <span id="horizon" class="muted"></span></h2>
+        <div id="kpis" class="kpis"></div>
+      </section>
+
+      <section>
+        <h2>Tải các trạm <span class="muted">(chấm = đang làm lúc này)</span></h2>
+        <div id="util"></div>
+      </section>
+
+      <section>
+        <h2>Chú giải</h2>
+        <ul class="legend">
+          <li><span class="sw cad"></span>Đo từ CAD cũ (có kích thước)</li>
+          <li><span class="sw sketch"></span>Chỉ có trên sơ đồ tay — vị trí ước lượng</li>
+          <li><span class="sw unm"></span>Chưa đo — chỉ để hình dung</li>
+          <li id="scanLegend" hidden><span class="sw scan"></span><span id="scanLegendText">Bản quét 3D (Polycam)</span></li>
+          <li><span class="dot work"></span>Bình đang gia công · <span class="dot wait"></span>đang chờ · <span class="dot move"></span>đang cẩu/chở</li>
+        </ul>
+      </section>
+
+      <details>
+        <summary>Cần Quản đốc xác nhận (<span id="qcount"></span>)</summary>
+        <ol id="questions"></ol>
+      </details>
+      <details>
+        <summary>Giả định & ghi chú dữ liệu</summary>
+        <ul id="assumptions"></ul>
+      </details>
+    </aside>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

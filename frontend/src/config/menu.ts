@@ -17,6 +17,14 @@ export const MENU: MenuItem[] = [
       { label: 'Quản lý dự án', path: '/orders', module: 'production' },
       { label: 'Sổ cắt vật liệu', path: '/cutting', module: 'cutting' },
       { label: 'Hàn & kiểm tra', path: '/welding', module: 'welding' },
+      { label: 'Lệnh sản xuất', path: '/mfg', module: 'mfg' },
+      { label: 'Báo công đoạn (xưởng)', path: '/xuong', module: 'mfg' },
+    ],
+  },
+  {
+    label: 'Kỹ thuật', icon: 'engineering', children: [
+      { label: 'Định mức BOM', path: '/engineering/bom', module: 'engineering' },
+      { label: 'Quy trình & trạm', path: '/engineering/routing', module: 'engineering' },
     ],
   },
   { label: 'Mua hàng', icon: 'cart', path: '/purchasing', module: 'pr' },
@@ -45,6 +53,7 @@ export const MENU: MenuItem[] = [
       { label: 'Phân tích BI', path: '/bi', module: 'bi' },
     ],
   },
+  { label: 'ERPNext', icon: 'chart', path: '/erp', module: 'erp' },
   {
     label: 'Nội bộ', icon: 'comms', children: [
       { label: 'Thông báo', path: '/announcements', module: 'comms' },
@@ -71,6 +80,8 @@ export const MODULES: { id: string; name: string }[] = [
   { id: 'stock', name: 'Tồn kho' }, { id: 'trace', name: 'Truy xuất' }, { id: 'warehouse_settings', name: 'Cài đặt kho' },
   { id: 'catalog', name: 'Danh mục' }, { id: 'hr', name: 'Nhân sự' }, { id: 'bi', name: 'Báo cáo & BI' },
   { id: 'rewards', name: 'Khen thưởng' }, { id: 'audit', name: 'Nhật ký kiểm toán' },
+  { id: 'engineering', name: 'Kỹ thuật (BOM, quy trình)' }, { id: 'mfg', name: 'Lệnh sản xuất' }, { id: 'mfg.report', name: 'Báo công đoạn tại xưởng' },
+  { id: 'erp', name: 'ERPNext (nhúng — sổ gốc)' },
 ]
 
 export const ACTIONS: { id: string; name: string }[] = [

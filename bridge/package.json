@@ -1,0 +1,33 @@
+{
+  "name": "alda-bridge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cầu nối repo ALDA (Supabase) ↔ ERPNext 16 — ERPNext giữ sổ kho, giá vốn, BOM",
+  "scripts": {
+    "setup:db": "tsx scripts/setup-db.ts",
+    "setup:erpnext": "tsx scripts/setup-erpnext.ts",
+    "sync:all": "tsx scripts/sync-all.ts",
+    "start": "tsx src/worker.ts",
+    "once": "tsx src/worker.ts --once",
+    "reconcile": "tsx scripts/reconcile.ts",
+    "retry": "tsx scripts/retry.ts",
+    "demo": "tsx scripts/demo.ts",
+    "demo:po": "tsx scripts/demo-po.ts",
+    "demo:mfg": "tsx scripts/demo-mfg.ts",
+    "demo:qc": "tsx scripts/demo-qc.ts",
+    "demo:finance": "tsx scripts/demo-finance.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "engines": { "node": ">=20" }
+}

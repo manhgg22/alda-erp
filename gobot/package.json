@@ -1,0 +1,33 @@
+{
+  "name": "alda-gobot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^16.6.1",
+    "pg": "^8.23.1",
+    "zca-js": "^2.4.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "description": "GoBot — bot tra cứu tiến độ đơn hàng ALDA qua Zalo (zca-js) + CLI",
+  "scripts": {
+    "setup:db": "tsx scripts/setup-db.ts",
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "ask": "tsx src/ask.ts",
+    "start": "tsx src/zalo.ts",
+    "typecheck": "tsc --noEmit",
+    "test:readonly": "tsx scripts/test-readonly.ts",
+    "mcp": "tsx src/mcp.ts",
+    "test:mcp": "tsx scripts/test-mcp.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

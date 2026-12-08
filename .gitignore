@@ -17,3 +17,10 @@ supabase/.branches/
 # os
 .DS_Store
 Thumbs.db
+
+# GoBot (Zalo) — phiên đăng nhập Zalo = toàn quyền tài khoản, KHÔNG commit
+gobot/.env
+gobot/.session/
+gobot/logs/
+gobot/**/*.png
+gobot/data/

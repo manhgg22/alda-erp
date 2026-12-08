@@ -20,7 +20,7 @@ export const daysAgoVN = (n: number) => {
 export const STATUS: Record<string, [string, 'gray' | 'amber' | 'green' | 'blue' | 'red' | 'violet']> = {
   draft: ['Nháp', 'gray'], pending: ['Chờ duyệt', 'amber'], approved: ['Đã duyệt', 'green'],
   rejected: ['Từ chối', 'red'], active: ['Đang hiệu lực', 'green'], expired: ['Hết hạn', 'gray'],
-  closed: ['Đã đóng', 'blue'], cancelled: ['Đã huỷ', 'gray'], posted: ['Đã ghi sổ', 'green'],
+  closed: ['Đã đóng', 'blue'], cancelled: ['Đã huỷ', 'gray'], posted: ['Đã ghi sổ', 'green'], posting: ['Đang ghi sổ ERPNext', 'violet'],
   in_transit: ['Đang vận chuyển', 'violet'], counting: ['Đang kiểm', 'amber'],
   ordering: ['Đang mua', 'violet'], done: ['Hoàn thành', 'blue'], confirmed: ['Đã xác nhận', 'green'],
   producing: ['Đang sản xuất', 'green'], delivered: ['Đã giao', 'blue'], planning: ['Lên kế hoạch', 'gray'],
@@ -34,4 +34,9 @@ export const STATUS: Record<string, [string, 'gray' | 'amber' | 'green' | 'blue'
   normal: ['Thường', 'gray'], urgent: ['Gấp', 'red'],
   supplier: ['NCC', 'green'], customer: ['Khách hàng', 'blue'], both: ['NCC & KH', 'violet'],
   true: ['Đang dùng', 'green'], false: ['Ngừng sử dụng', 'gray'],
+  // Kỹ thuật & sản xuất
+  obsolete: ['Hết hiệu lực', 'gray'], releasing: ['Đang gửi ERPNext', 'violet'], released: ['Đã phát hành', 'blue'],
+  in_process: ['Đang sản xuất', 'green'], completed: ['Hoàn thành', 'blue'], stopped: ['Tạm dừng', 'amber'], cancelling: ['Đang huỷ', 'violet'],
+  Open: ['Chưa làm', 'gray'], 'Work In Progress': ['Đang làm', 'green'], 'Material Transferred': ['Đã nhận vật tư', 'blue'],
+  Completed: ['Xong', 'blue'], Cancelled: ['Huỷ', 'gray'], failed: ['Lỗi', 'red'],
 }

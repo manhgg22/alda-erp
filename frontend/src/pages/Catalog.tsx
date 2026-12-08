@@ -3,6 +3,7 @@ import { supabase, translateError } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { fmtNum } from '../lib/format'
 import { Empty, ErrorBox, PageHeader, Tabs } from '../components/ui'
+import { BomProducts } from './Engineering'
 
 type Any = any // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -80,9 +81,9 @@ export function BomPage() {
       <PageHeader crumb={['Danh mục', 'Định mức BOM', tab === 'product' ? 'BOM thành phẩm' : 'Mẫu BOM theo loại']} />
       <Tabs items={[{ label: 'BOM thành phẩm', active: tab === 'product', onClick: () => setTab('product') }, { label: 'Mẫu BOM theo loại', active: tab === 'template', onClick: () => setTab('template') }]} />
       <ErrorBox error={error} />
-      <div className="split">
+      {tab === 'product' ? <BomProducts /> : <div className="split">
         <div className="panel">
-          <div className="toolbar"><input className="search" placeholder={tab === 'product' ? '🔍 Tìm mã, tên thành phẩm…' : '🔍 Tìm mẫu…'} value={q} onChange={(e) => setQ(e.target.value)} />
+          <div className="toolbar"><input className="search" placeholder={(tab as string) === 'product' ? '🔍 Tìm mã, tên thành phẩm…' : '🔍 Tìm mẫu…'} value={q} onChange={(e) => setQ(e.target.value)} />
             {tab === 'template' && can('catalog', 'create') && <button className="btn sm" onClick={async () => {
               const name = window.prompt('Tên mẫu BOM'); if (!name) return
               const typeName = window.prompt(`Loại thành phẩm (${types.map((t) => t.name).join(', ') || 'nhập tên loại mới'})`) ?? ''
@@ -92,12 +93,12 @@ export function BomPage() {
             }}>+ Mẫu</button>}</div>
           <div className="list">{f.map((o) => <button key={o.id} className={sel?.id === o.id ? 'active' : ''} onClick={() => open(o)}>
             {o.code && <span className="code">{o.code}</span>} {o.name} {tab === 'template' && <span className="muted small">{o.type?.name}</span>}</button>)}
-            {f.length === 0 && <Empty text={tab === 'product' ? 'Chưa có thành phẩm' : 'Chưa có mẫu BOM'} />}</div>
+            {f.length === 0 && <Empty text={(tab as string) === 'product' ? 'Chưa có thành phẩm' : 'Chưa có mẫu BOM'} />}</div>
         </div>
         <div className="panel">
           {!sel ? <Empty text="Chọn một mục bên trái để xem định mức" /> : <>
             <div className="toolbar"><b>{sel.code} {sel.name}</b><span className="spacer" />
-              {editable && tab === 'product' && tplList.length > 0 && <select value="" onChange={(e) => applyTemplate(e.target.value)}><option value="">Áp mẫu BOM…</option>{tplList.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>}
+              {editable && (tab as string) === 'product' && tplList.length > 0 && <select value="" onChange={(e) => applyTemplate(e.target.value)}><option value="">Áp mẫu BOM…</option>{tplList.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>}
               {editable && <select value="" onChange={(e) => addItem(e.target.value)}><option value="">+ Thêm vật tư…</option>{mats.map((m) => <option key={m.id} value={m.id}>{m.code} · {m.name}</option>)}</select>}</div>
             <table><thead><tr><th>Mã</th><th>Vật tư</th><th>ĐVT</th><th className="right">Định mức / 1 SP</th>{editable && <th />}</tr></thead>
               <tbody>{items.map((it) => <tr key={it.id}><td className="code">{it.material.code}</td><td>{it.material.name}</td><td>{it.material.unit?.code}</td>
@@ -106,7 +107,7 @@ export function BomPage() {
             {items.length === 0 && <Empty text="Chưa có dòng định mức" />}
           </>}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

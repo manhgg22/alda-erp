@@ -20,4 +20,5 @@ export const ICONS: Record<string, ReactNode> = {
   chart: <Icon name="bar_chart_outlined" />,
   comms: <Icon name="campaign_outlined" />,
   shield: <Icon name="admin_panel_settings_outlined" />,
+  engineering: <Icon name="engineering_outlined" />,
 }

@@ -1,0 +1,25 @@
+{
+  "name": "alda-factory-twin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ALDA Factory Digital Twin — mặt bằng 3D + mô phỏng vận hành (dữ liệu mẫu từ CAD cũ, sơ đồ tay, bảng bấm giờ)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "verify": "tsx scripts/verify.ts",
+    "sim": "tsx scripts/run.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

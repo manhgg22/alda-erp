@@ -1,0 +1,582 @@
+{
+  "meta": {
+    "title": "Xưởng ALDA — mặt bằng số hoá (bản sơ bộ)",
+    "units": "m",
+    "origin": "Góc trên-trái nhà xưởng trên bản CAD (cạnh có 3 cửa lớn). x tăng sang phải, y tăng xuống phía Cổng 2.",
+    "scale_note": "Tỉ lệ CAD 0.1445 m/pt, khớp các nhãn kích thước (15000, 17050, 8000, 7000...) sai số < 2 cm.",
+    "sources": {
+      "cad": "MAT BANG dong anh cũ.pdf — bản vẽ CAD mặt bằng CŨ, có kích thước máy",
+      "sketch": "Sơ đồ vẽ tay hiện trạng (ảnh chụp giấy) — không có kích thước",
+      "assumption": "Giả định của mô hình, cần Quản đốc xác nhận"
+    },
+    "confidence_levels": {
+      "cad_vector": "Đo trực tiếp từ nét vẽ CAD",
+      "cad_dim": "Từ nét CAD + khớp nhãn kích thước",
+      "estimated": "Ước lượng (vị trí tương đối theo sơ đồ tay hoặc ảnh)",
+      "unmeasured": "Chưa đo — chỉ là sơ đồ"
+    }
+  },
+  "building": {
+    "w": 51.6,
+    "d": 102.2,
+    "eave_h": 9.0,
+    "height_source": "assumption"
+  },
+  "bays": [
+    {
+      "id": "S",
+      "name": "Dãy kho (lean-to) 1.1/1.2",
+      "x0": 0,
+      "x1": 9.4,
+      "crane": false
+    },
+    {
+      "id": "A",
+      "name": "Nhịp A (2.1) — cắt, lốc to, uốn ống",
+      "x0": 9.4,
+      "x1": 23.1,
+      "crane": true
+    },
+    {
+      "id": "B",
+      "name": "Nhịp B (2/2.2) — ép, hàn",
+      "x0": 23.1,
+      "x1": 35.1,
+      "crane": true
+    },
+    {
+      "id": "C",
+      "name": "Nhịp C (3) — sơn, thử áp, thành phẩm",
+      "x0": 35.1,
+      "x1": 51.6,
+      "crane": true
+    }
+  ],
+  "columns": {
+    "x": [
+      0,
+      23.1,
+      35.1,
+      51.6
+    ],
+    "y_step": 6.25,
+    "confidence": "estimated",
+    "note": "Bước cột ước lượng từ các ký hiệu cột trên CAD (~6.25 m)."
+  },
+  "doors": [
+    {
+      "id": "cua_lon_1",
+      "name": "Cửa ra sp lớn",
+      "x": 13.6,
+      "y": 0,
+      "w": 4.0,
+      "side": "N",
+      "source": "cad",
+      "confidence": "estimated"
+    },
+    {
+      "id": "cua_lon_2",
+      "name": "Cửa ra sp lớn",
+      "x": 29.2,
+      "y": 0,
+      "w": 4.0,
+      "side": "N",
+      "source": "cad",
+      "confidence": "estimated"
+    },
+    {
+      "id": "cua_lon_3",
+      "name": "Cửa ra sp lớn",
+      "x": 40.2,
+      "y": 0,
+      "w": 4.0,
+      "side": "N",
+      "source": "cad",
+      "confidence": "estimated"
+    },
+    {
+      "id": "cong_2",
+      "name": "Cổng 2",
+      "x": 15.5,
+      "y": 102.2,
+      "w": 12.0,
+      "side": "S",
+      "source": "cad",
+      "confidence": "estimated"
+    }
+  ],
+  "elements": [
+    {
+      "id": "phun_cat",
+      "name": "Khu phun cát",
+      "kind": "zone",
+      "x": 0,
+      "y": 0,
+      "w": 9.4,
+      "d": 6.8,
+      "h": 4,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "bong_thuy_tinh",
+      "name": "Khu bông thuỷ tinh",
+      "kind": "storage",
+      "x": 0,
+      "y": 6.8,
+      "w": 9.4,
+      "d": 8.2,
+      "h": 2,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "uon_ong_nho",
+      "name": "Uốn ống nhỏ",
+      "kind": "machine",
+      "x": 4.5,
+      "y": 15.4,
+      "w": 2.1,
+      "d": 1.3,
+      "h": 1.3,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "may_chat",
+      "name": "Máy chặt (cắt tấm bé)",
+      "kind": "machine",
+      "x": 3.7,
+      "y": 27.3,
+      "w": 2.0,
+      "d": 4.5,
+      "h": 2.2,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "kho_thep_tam",
+      "name": "Khu để thép tấm",
+      "kind": "storage",
+      "x": 0,
+      "y": 34.2,
+      "w": 9.4,
+      "d": 25.4,
+      "h": 1.2,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "kho_ong",
+      "name": "Khu để ống / tôn vật liệu",
+      "kind": "storage",
+      "x": 0,
+      "y": 59.6,
+      "w": 9.4,
+      "d": 28.4,
+      "h": 1.2,
+      "source": "cad",
+      "confidence": "cad_vector",
+      "note": "Sơ đồ tay chia thêm 'khu để tôn, vật liệu'."
+    },
+    {
+      "id": "kho_ghi",
+      "name": "Khu để ghi, máy nén khí",
+      "kind": "storage",
+      "x": 0,
+      "y": 88.0,
+      "w": 9.4,
+      "d": 7.5,
+      "h": 1.5,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "han_td_to",
+      "name": "Máy hàn tự động to",
+      "kind": "machine",
+      "x": 15.3,
+      "y": 5.5,
+      "w": 5.9,
+      "d": 6.9,
+      "h": 5.0,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "uon_ong_to",
+      "name": "Uốn ống to",
+      "kind": "machine",
+      "x": 10.4,
+      "y": 6.8,
+      "w": 2.2,
+      "d": 8.4,
+      "h": 1.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "loc_to",
+      "name": "Máy lốc to",
+      "kind": "machine",
+      "x": 18.9,
+      "y": 16.7,
+      "w": 3.0,
+      "d": 2.2,
+      "h": 2.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "cnc_plasma",
+      "name": "Máy cắt CNC plasma",
+      "kind": "machine",
+      "x": 16.18,
+      "y": 27.82,
+      "w": 5.01,
+      "d": 15.0,
+      "h": 1.2,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "cnc_laser",
+      "name": "Máy cắt CNC laser",
+      "kind": "machine",
+      "x": 16.18,
+      "y": 46.02,
+      "w": 5.01,
+      "d": 17.05,
+      "h": 1.2,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "may_cua",
+      "name": "Máy cưa",
+      "kind": "machine",
+      "x": 18.8,
+      "y": 69.8,
+      "w": 2.7,
+      "d": 3.0,
+      "h": 1.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "may_ve",
+      "name": "Máy vê chỏm",
+      "kind": "machine",
+      "x": 24.1,
+      "y": 5.8,
+      "w": 5.0,
+      "d": 1.1,
+      "h": 2.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "ep_nho_1",
+      "name": "Máy ép nhỏ (ngang)",
+      "kind": "machine",
+      "x": 24.12,
+      "y": 9.14,
+      "w": 8.0,
+      "d": 1.01,
+      "h": 3.0,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "ep_nho_2",
+      "name": "Máy ép nhỏ (dọc)",
+      "kind": "machine",
+      "x": 23.7,
+      "y": 12.2,
+      "w": 1.0,
+      "d": 6.0,
+      "h": 3.0,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "ep_to",
+      "name": "Máy ép to",
+      "kind": "machine",
+      "x": 24.99,
+      "y": 17.08,
+      "w": 6.99,
+      "d": 1.79,
+      "h": 4.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "may_chan",
+      "name": "Máy chấn",
+      "kind": "machine",
+      "x": 23.6,
+      "y": 19.5,
+      "w": 1.4,
+      "d": 2.0,
+      "h": 2.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "loc_nho_1",
+      "name": "Máy lốc nhỏ 1",
+      "kind": "machine",
+      "x": 31.0,
+      "y": 25.4,
+      "w": 3.4,
+      "d": 1.0,
+      "h": 1.8,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "loc_nho_2",
+      "name": "Máy lốc nhỏ 2",
+      "kind": "machine",
+      "x": 31.0,
+      "y": 29.9,
+      "w": 4.7,
+      "d": 1.0,
+      "h": 1.8,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "han_td_1",
+      "name": "Máy hàn tự động I",
+      "kind": "machine",
+      "x": 24.2,
+      "y": 32.2,
+      "w": 7.1,
+      "d": 2.7,
+      "h": 3.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "khu_han",
+      "name": "Khu vực hàn / gá (thép, sắt)",
+      "kind": "zone",
+      "x": 23.4,
+      "y": 37.6,
+      "w": 6.2,
+      "d": 24.7,
+      "h": 0.3,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "han_td_3",
+      "name": "Máy hàn tự động III",
+      "kind": "machine",
+      "x": 31.9,
+      "y": 41.5,
+      "w": 2.7,
+      "d": 7.1,
+      "h": 3.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "han_td_2",
+      "name": "Máy hàn tự động II",
+      "kind": "machine",
+      "x": 31.9,
+      "y": 49.0,
+      "w": 2.7,
+      "d": 7.1,
+      "h": 3.5,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "khu_han_inox",
+      "name": "Khu hàn sp Inox (+ máy lốc nhỏ)",
+      "kind": "zone",
+      "x": 24.0,
+      "y": 65.0,
+      "w": 9.0,
+      "d": 9.0,
+      "h": 0.3,
+      "source": "sketch",
+      "confidence": "estimated",
+      "note": "Chỉ có trên sơ đồ tay, vị trí ước lượng."
+    },
+    {
+      "id": "gong",
+      "name": "Gông",
+      "kind": "zone",
+      "x": 25.0,
+      "y": 62.6,
+      "w": 4.0,
+      "d": 2.0,
+      "h": 0.6,
+      "source": "sketch",
+      "confidence": "estimated"
+    },
+    {
+      "id": "dien_may_nen",
+      "name": "Khu điện & máy nén / Kho CCDC, tủ điện",
+      "kind": "utility",
+      "x": 24.3,
+      "y": 76.9,
+      "w": 10.0,
+      "d": 10.9,
+      "h": 3.5,
+      "source": "cad",
+      "confidence": "cad_vector",
+      "note": "Sơ đồ tay ghi 'Kho CCDC + tủ điện để nối hơi' (tầng 1)."
+    },
+    {
+      "id": "kho_pkt",
+      "name": "Kho – Phòng kỹ thuật",
+      "kind": "office",
+      "x": 23.48,
+      "y": 93.48,
+      "w": 11.67,
+      "d": 8.72,
+      "h": 6.0,
+      "source": "cad",
+      "confidence": "cad_vector",
+      "note": "Sơ đồ tay: VP kỹ thuật + P.họp kỹ thuật (tầng 2)."
+    },
+    {
+      "id": "khu_son",
+      "name": "Khu vực sơn",
+      "kind": "zone",
+      "x": 39.0,
+      "y": 0,
+      "w": 12.6,
+      "d": 12.5,
+      "h": 0.3,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "khu_thu_ap",
+      "name": "Khu vực thử áp",
+      "kind": "zone",
+      "x": 38.5,
+      "y": 15.0,
+      "w": 12.0,
+      "d": 21.0,
+      "h": 0.3,
+      "source": "sketch",
+      "confidence": "estimated",
+      "note": "Sơ đồ tay đặt khu thử áp (gồm Khí, Bảo ôn) ngay dưới khu sơn. CAD cũ không có."
+    },
+    {
+      "id": "bao_on",
+      "name": "Khu bảo ôn",
+      "kind": "zone",
+      "x": 40.5,
+      "y": 25.8,
+      "w": 10.0,
+      "d": 10.9,
+      "h": 0.4,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "thanh_pham",
+      "name": "Khu để bình thành phẩm",
+      "kind": "zone",
+      "x": 40.5,
+      "y": 41.2,
+      "w": 10.0,
+      "d": 10.9,
+      "h": 0.3,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "may_khoan",
+      "name": "Máy khoan",
+      "kind": "machine",
+      "x": 48.2,
+      "y": 54.1,
+      "w": 2.6,
+      "d": 2.5,
+      "h": 2.2,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "tien_2",
+      "name": "Máy tiện cơ II",
+      "kind": "machine",
+      "x": 49.2,
+      "y": 59.5,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.4,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "tien_1",
+      "name": "Máy tiện cơ I",
+      "kind": "machine",
+      "x": 49.2,
+      "y": 64.2,
+      "w": 1.0,
+      "d": 3.0,
+      "h": 1.4,
+      "source": "cad",
+      "confidence": "cad_dim"
+    },
+    {
+      "id": "nha_nuoc",
+      "name": "Nhà nước sạch / két nước",
+      "kind": "utility",
+      "x": 49.1,
+      "y": 77.7,
+      "w": 2.5,
+      "d": 9.9,
+      "h": 3.0,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "kho_khi",
+      "name": "Khu để khí",
+      "kind": "utility",
+      "x": 47.8,
+      "y": 87.6,
+      "w": 3.8,
+      "d": 5.9,
+      "h": 2.5,
+      "source": "cad",
+      "confidence": "cad_vector"
+    },
+    {
+      "id": "nam_cong2",
+      "name": "Khu vực phía nam Cổng 2: giá vật tư, VP kho/mua hàng, văn phòng (tầng 2)",
+      "kind": "unmeasured",
+      "x": 0,
+      "y": 102.2,
+      "w": 51.6,
+      "d": 18.0,
+      "h": 0,
+      "source": "sketch",
+      "confidence": "unmeasured",
+      "note": "Sơ đồ tay có cả vùng này tới Cổng 1 nhưng không có kích thước. Độ sâu 18 m chỉ để vẽ, KHÔNG dùng để tính."
+    }
+  ],
+  "questions": [
+    "Bản CAD là mặt bằng CŨ. Khu thử áp hiện nằm ở đâu, kích thước bao nhiêu? (Sơ đồ tay đặt dưới khu sơn, cạnh Bảo ôn và Khí — CAD đặt Khu để khí ở góc nam-đông.)",
+    "Khu hàn sp Inox, Gông, Kho CCDC mới có trên sơ đồ tay — xin kích thước và vị trí đo thực tế.",
+    "Vùng phía nam Cổng 2 tới Cổng 1 (giá vật tư, VP kho, văn phòng) sâu bao nhiêu mét?",
+    "Mỗi nhịp có mấy cẩu trục, tải bao nhiêu tấn? Một lượt cẩu (móc → chở → hạ) mất bao lâu? Mô hình giả định 1 cẩu/nhịp và 18 phút/lượt, nhưng bảng bấm giờ có dòng 'cẩu + chuẩn bị hàn tự động bình 20000L = 1 h'.",
+    "Chuyển bình giữa các nhịp bằng gì (xe goòng, xe nâng, cẩu tự hành)? Mất bao lâu?",
+    "Có bao nhiêu vị trí thử áp chạy song song? Có bao nhiêu buồng/vị trí sơn?",
+    "Máy hàn tự động to (nhịp A) còn dùng cho hàn chỏm–thân không?",
+    "Bước cột thực tế (đang ước lượng ~6.25 m) và chiều cao nhà xưởng (đang giả định 9 m)."
+  ]
+}
