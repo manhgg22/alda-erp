@@ -167,8 +167,10 @@ alter table profiles enable row level security;
 drop policy if exists profiles_sel on profiles;
 create policy profiles_sel on profiles for select using (auth.uid() is not null);  -- tên người dùng hiển thị khắp nơi
 drop policy if exists profiles_self on profiles;
+-- Dùng my_role() (SECURITY DEFINER) thay cho subquery tự tham chiếu profiles:
+-- Postgres cấm policy chứa subquery trỏ về chính bảng đó (gây "infinite recursion in policy").
 create policy profiles_self on profiles for update using (id = auth.uid())
-  with check (id = auth.uid() and role_id = (select role_id from profiles where id = auth.uid())); -- không tự nâng quyền
+  with check (id = auth.uid() and role_id = my_role()); -- không tự nâng quyền
 drop policy if exists profiles_admin on profiles;
 create policy profiles_admin on profiles for all using (is_admin()) with check (is_admin());
 

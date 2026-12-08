@@ -9,13 +9,15 @@ insert into auth.users(id, email) values
  ('00000000-0000-0000-0000-00000000000e','eng@t.vn'),
  ('00000000-0000-0000-0000-00000000000b','kho@t.vn'),
  ('00000000-0000-0000-0000-000000000005','sales@t.vn'),
- ('00000000-0000-0000-0000-00000000000c','acc@t.vn')
+ ('00000000-0000-0000-0000-00000000000c','acc@t.vn'),
+ ('00000000-0000-0000-0000-00000000000d','mh@t.vn')
 on conflict do nothing;
 update profiles set role_id='admin'      where email='admin@t.vn';
 update profiles set role_id='engineer'   where email='eng@t.vn';
 update profiles set role_id='warehouse'  where email='kho@t.vn';
 update profiles set role_id='sales'      where email='sales@t.vn';
 update profiles set role_id='accountant' where email='acc@t.vn';
+update profiles set role_id='purchasing' where email='mh@t.vn';
 
 -- ========== ADMIN tạo dữ liệu nền ==========
 set role authenticated;
@@ -50,9 +52,9 @@ select decide_pr(id,true) from purchase_requests where title='Mua thép bổ sun
 update profiles set role_id='admin' where id=auth.uid();
 select role_id from profiles where id=auth.uid();
 
--- ========== KẾ TOÁN duyệt PR ==========
-select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000c',false);
-\echo '--- [8] Kế toán duyệt PR: phải OK -> approved'
+-- ========== MUA HÀNG duyệt PR (approver của bước duyệt là role 'purchasing') ==========
+select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000000d',false);
+\echo '--- [8] Mua hàng duyệt PR: phải OK -> approved'
 select decide_pr(id,true) from purchase_requests where title='Mua thép bổ sung';
 select code, status, progress_pct from purchase_requests_v;
 

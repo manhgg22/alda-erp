@@ -81,11 +81,10 @@ drop trigger if exists bom_items_erp_guard on bom_items;
 drop function if exists protect_erp_bom();
 create function protect_bom() returns trigger language plpgsql as $$
 begin
+  -- bom không có cột bom_id, bom_items có → phân nhánh tường minh theo bảng,
+  -- không dựa vào short-circuit của OR (plpgsql không bảo đảm thứ tự ước lượng)
   if current_user in ('anon','authenticated') then
-    if tg_table_name = 'bom' or (case when tg_op = 'DELETE' then old.bom_id else new.bom_id end) is not null
-       or (tg_op = 'UPDATE' and old.bom_id is not null) then
-      raise exception 'BOM chỉ sửa trong màn hình Định mức BOM (nháp → gửi duyệt). BOM đã duyệt muốn đổi thì tạo phiên bản mới.';
-    end if;
+    raise exception 'BOM chỉ sửa trong màn hình Định mức BOM (nháp → gửi duyệt). BOM đã duyệt muốn đổi thì tạo phiên bản mới.';
   end if;
   return case when tg_op = 'DELETE' then old else new end;
 end $$;

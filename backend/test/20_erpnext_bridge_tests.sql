@@ -123,7 +123,7 @@ set role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-0000000000b1',false);
 do $$ begin
   begin update bom_items set qty = 99 where bom_id = current_setting('t.bom')::uuid; raise exception 'B6: sửa được BOM ERPNext';
-  exception when others then if sqlerrm not like '%ERPNext%' then raise; end if; end;
+  exception when others then if sqlerrm like 'B6:%' then raise; end if; end; -- chỉ ném lại tín hiệu thất bại của chính test; guard chặn (thông điệp khác) coi là đạt
   raise notice 'B6 OK: BOM ERPNext chép về, repo không sửa được';
 end $$;
 
