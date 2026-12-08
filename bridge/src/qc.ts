@@ -24,11 +24,28 @@ async function ensureParameter(name: string): Promise<string> {
 export function qcHandlers(h: { ensure: Ensure; linkOf: LinkOf; link: Link; uom: UomFn }) {
   const { ensure, link } = h;
 
+  // Tiêu chí số cho ERPNext. ERPNext cấm min_value > max_value, nên:
+  //  - đủ 2 cận  → min/max (tự chuẩn hoá nếu dữ liệu đảo)
+  //  - chỉ cận dưới (vd. "giữ áp ≥ 30 phút") → acceptance_formula, không đặt max = 0
+  //  - chỉ cận trên (vd. "độ ô van ≤ 1%") → min 0 .. max
+  //  - không cận → ghi nhận số, không ràng buộc
+  const numericCriteria = (minRaw: unknown, maxRaw: unknown): Doc => {
+    const min = minRaw == null ? null : Number(minRaw);
+    const max = maxRaw == null ? null : Number(maxRaw);
+    if (min != null && max != null) return { min_value: Math.min(min, max), max_value: Math.max(min, max) };
+    if (min != null) return { acceptance_formula: `reading_1 >= ${min}` };
+    if (max != null) return { min_value: 0, max_value: max };
+    return {};
+  };
+
   // Dòng mẫu của ERPNext từ thông số repo (không chấm điểm ở ERPNext nên chỉ cần mô tả)
   const templateRow = async (p: Doc): Promise<Doc> => {
     const specification = await ensureParameter(p.name);
-    if (p.kind === "numeric") return { specification, numeric: 1, min_value: p.min_value ?? 0, max_value: p.max_value ?? 0 };
-    return { specification, numeric: 0, value: p.kind === "pass_fail" ? OK : "" };
+    if (p.kind === "numeric") return { specification, numeric: 1, ...numericCriteria(p.min_value, p.max_value) };
+    if (p.kind === "pass_fail") return { specification, numeric: 0, value: OK };
+    // text: ERPNext bắt buộc Acceptance Criteria Value khác rỗng → dùng gợi ý, nếu không có thì mặc định
+    const crit = typeof p.hint === "string" && p.hint.trim() ? p.hint.trim().slice(0, 140) : "Ghi nhận theo thực tế";
+    return { specification, numeric: 0, value: crit };
   };
 
   return {
@@ -62,7 +79,7 @@ export function qcHandlers(h: { ensure: Ensure; linkOf: LinkOf; link: Link; uom:
           const filled = r.kind === "numeric" ? r.value_num != null : r.kind === "pass_fail" ? r.value_bool != null : !!r.value_text;
           if (!filled) continue;
           if (r.kind === "numeric")
-            readings.push({ specification, numeric: 1, manual_inspection: 1, min_value: r.min_value ?? 0, max_value: r.max_value ?? 0, reading_1: String(r.value_num),
+            readings.push({ specification, numeric: 1, manual_inspection: 1, ...numericCriteria(r.min_value, r.max_value), reading_1: String(r.value_num),
               status: r.passed === false ? "Rejected" : "Accepted" });
           else
             readings.push({ specification, numeric: 0, manual_inspection: 1, value: r.kind === "pass_fail" ? OK : "",
