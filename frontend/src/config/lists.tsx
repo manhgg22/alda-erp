@@ -1,81 +1,102 @@
-import { useState } from 'react'
-import { supabase } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
-import { fmtDate, fmtMoney } from '../lib/format'
+import { supabase, translateError } from '../lib/supabase'
+import { daysAgoVN, fmtDate, fmtMoney } from '../lib/format'
 import { Badge } from '../components/ui'
-import type { ListConfig, Row } from '../components/ListPage'
+import type { Column, ListConfig, Row } from '../components/ListPage'
 import {
   DIRECTION_LABEL, Erp, FinBadge, INVOICE_DOCTYPE, INVOICE_STATUS, KIND_LABEL, METHOD_LABEL, PAYMENT_STATUS,
   loadInvoices, loadPayments, statusLabel, statusOptions, sum, type Kind,
 } from '../lib/finance'
 import { labelOptions, NCR_DISPOSITION, NCR_STATUS, QC_KIND, QC_RESULT, QC_STATUS, QC_TABS, QC_TARGET, QcBadge, QcErpLink } from '../lib/qc'
+import { SALES_STATUS, salesColumns, statusOptions as salesStatusOptions } from '../lib/sales'
+import { SALES_TABS, SalesBadge } from '../components/SalesUi'
 
 /* ===================== BÁN HÀNG ===================== */
-const salesTabs = [
-  { label: 'Hợp đồng', to: '/sales' },
-  { label: 'Khách hàng', to: '/sales/customers' },
-  { label: 'Đơn hàng', to: '/sales/orders' },
-]
+// Đọc qua view *_v (DB che giá theo sales.prices). Ghi chỉ qua RPC ở các trang chi tiết nên danh sách là readOnly.
+// canPrice = false → không yêu cầu cột tiền và không dựng cột tiền (kể cả trong "Cột" và xuất Excel).
+const salesStatus = (...values: string[]) => ({
+  columns: { key: 'status', label: 'Trạng thái', value: (r: Row) => SALES_STATUS[r.status]?.[0] ?? r.status, render: (r: Row) => <SalesBadge value={r.status} /> },
+  filters: [{ key: 'status', label: 'Mọi trạng thái', options: salesStatusOptions(...values) }],
+})
+const money = (canPrice: boolean, key: string, label: string): Column[] => (canPrice ? [{ key, label, type: 'money', align: 'right' }] : [])
+const projectCode: Column = { key: 'project_code', label: 'Mã đơn', type: 'code' }
 
-export const salesContracts: ListConfig = {
-  crumb: ['Bán hàng', 'Hợp đồng'], module: 'sales', source: 'sales_contracts_v', table: 'sales_contracts',
-  tabs: salesTabs, searchKeys: ['code', 'title', 'customer_name'], order: { col: 'created_at' },
-  kpis: [
-    { label: 'Chờ duyệt', icon: '⏳', tone: 'amber', count: (r) => r.filter((x) => x.status === 'pending').length },
-    { label: 'Đang hiệu lực', icon: '✓', tone: 'blue', count: (r) => r.filter((x) => x.status === 'active').length },
-    { label: 'Sắp hết hạn (30 ngày)', icon: '⌛', tone: 'violet', count: (r) => r.filter((x) => x.expiring_soon).length },
-    { label: 'Bị từ chối', icon: '⊘', tone: 'red', count: (r) => r.filter((x) => x.status === 'rejected').length },
-  ],
-  columns: [
-    { key: 'code', label: 'Số HĐ', type: 'code' }, { key: 'title', label: 'Tên hợp đồng' },
-    { key: 'customer_name', label: 'Khách hàng' }, { key: 'kind', label: 'Loại' },
-    { key: 'value', label: 'Giá trị HĐ (đ)', type: 'money', align: 'right' },
-    { key: 'ordered_value', label: 'Đã đặt hàng (đ)', type: 'money', align: 'right', value: (r) => Number(r.ordered_value ?? 0), render: (r) => <span>{Number(r.ordered_value ?? 0).toLocaleString('vi-VN')} ₫</span> },
-    { key: 'valid_to', label: 'Hiệu lực đến', type: 'date' }, { key: 'status', label: 'Trạng thái', type: 'status' },
-    { key: 'created_by_name', label: 'Người tạo' },
-  ],
-  form: [
-    { key: 'title', label: 'Tên hợp đồng', required: true },
-    { key: 'customer_id', label: 'Khách hàng', type: 'ref', required: true, ref: { table: 'partners_v', label: 'name' } },
-    { key: 'kind', label: 'Loại hợp đồng' },
-    { key: 'value', label: 'Giá trị (₫)', type: 'number' },
-    { key: 'valid_from', label: 'Hiệu lực từ', type: 'date' },
-    { key: 'valid_to', label: 'Hiệu lực đến', type: 'date' },
-  ],
-  formDefaults: { status: 'pending' },
-  createLabel: 'Tạo hợp đồng',
-  emptyText: 'Chưa có hợp đồng',
-  rowActions: (r: Row, reload) => r.status === 'pending' ? <ApproveButtons fn="decide_contract" id={r.id} module="sales" reload={reload} /> : null,
+export function salesQuotes(canPrice: boolean): ListConfig {
+  const status = salesStatus('draft', 'pending', 'approved', 'rejected', 'sent', 'won', 'lost', 'superseded', 'cancelled')
+  return {
+    crumb: ['Bán hàng', 'Báo giá'], module: 'sales', source: 'sales_quotes_v', select: salesColumns(canPrice).quote,
+    tabs: SALES_TABS, readOnly: true, ownerKey: 'owner_id', searchKeys: ['code', 'title', 'customer_name', 'lead_code', 'project_code'],
+    order: { col: 'created_at' }, dateField: 'quote_date', initialFrom: daysAgoVN(365), filters: status.filters,
+    kpis: [
+      { label: 'Chờ duyệt', icon: '⏳', tone: 'amber', count: (r) => r.filter((x) => x.status === 'pending').length },
+      { label: 'Đã gửi khách', icon: '✉', tone: 'blue', count: (r) => r.filter((x) => x.status === 'sent').length },
+      { label: 'Thắng', icon: '✓', tone: 'green', count: (r) => r.filter((x) => x.status === 'won').length },
+      { label: 'Hết hiệu lực', icon: '⌛', tone: 'red', count: (r) => r.filter((x) => x.expired).length },
+    ],
+    columns: [
+      { key: 'code', label: 'Số báo giá', type: 'code' }, { key: 'title', label: 'Tiêu đề' }, { key: 'customer_name', label: 'Khách hàng' },
+      { key: 'lead_code', label: 'Yêu cầu', type: 'code' }, projectCode,
+      { key: 'quote_date', label: 'Ngày', type: 'date' }, { key: 'valid_until', label: 'Hiệu lực đến', type: 'date' },
+      ...money(canPrice, 'total', 'Tổng (gồm VAT)'), status.columns, { key: 'owner_name', label: 'Phụ trách' },
+    ],
+    createPath: canPrice ? '/sales/quotes/new' : undefined, createLabel: 'Tạo báo giá', rowPath: (r) => `/sales/quotes/${r.id}`,
+    emptyText: 'Chưa có báo giá',
+  }
+}
+
+export function salesContracts(canPrice: boolean): ListConfig {
+  const status = salesStatus('draft', 'pending', 'active', 'rejected', 'expired', 'closed', 'cancelled')
+  return {
+    crumb: ['Bán hàng', 'Hợp đồng'], module: 'sales', source: 'sales_contracts_v', select: salesColumns(canPrice).contract,
+    tabs: SALES_TABS, readOnly: true, ownerKey: 'owner_id', searchKeys: ['code', 'title', 'customer_name', 'project_code'],
+    order: { col: 'created_at' }, filters: status.filters,
+    kpis: [
+      { label: 'Chờ duyệt', icon: '⏳', tone: 'amber', count: (r) => r.filter((x) => x.status === 'pending').length },
+      { label: 'Đang hiệu lực', icon: '✓', tone: 'blue', count: (r) => r.filter((x) => x.status === 'active').length },
+      { label: 'Sắp hết hạn (30 ngày)', icon: '⌛', tone: 'violet', count: (r) => r.filter((x) => x.expiring_soon).length },
+      { label: 'Bị từ chối', icon: '⊘', tone: 'red', count: (r) => r.filter((x) => x.status === 'rejected').length },
+    ],
+    columns: [
+      { key: 'code', label: 'Số HĐ', type: 'code' }, { key: 'title', label: 'Tên hợp đồng' }, { key: 'customer_name', label: 'Khách hàng' },
+      projectCode, { key: 'kind', label: 'Loại' }, ...money(canPrice, 'value', 'Giá trị HĐ'), ...money(canPrice, 'ordered_value', 'Đã đặt hàng'),
+      { key: 'delivery_date', label: 'Hạn giao', type: 'date' }, status.columns, { key: 'owner_name', label: 'Phụ trách' },
+    ],
+    rowPath: (r) => `/sales/contracts/${r.id}`, emptyText: 'Chưa có hợp đồng — lập từ báo giá đã duyệt',
+  }
+}
+
+export function salesOrders(canPrice: boolean): ListConfig {
+  const status = salesStatus('draft', 'confirmed', 'producing', 'delivered', 'closed', 'cancelled')
+  return {
+    crumb: ['Bán hàng', 'Đơn bán'], module: 'sales', source: 'sales_orders_v', select: salesColumns(canPrice).order,
+    tabs: SALES_TABS, readOnly: true, ownerScopes: false, searchKeys: ['code', 'customer_name', 'project_code', 'contract_code'],
+    dateField: 'order_date', initialFrom: daysAgoVN(365), order: { col: 'order_date' }, filters: status.filters,
+    columns: [
+      { key: 'code', label: 'Số đơn bán', type: 'code' }, projectCode, { key: 'customer_name', label: 'Khách hàng' },
+      { key: 'contract_code', label: 'Hợp đồng', type: 'code' }, { key: 'order_date', label: 'Ngày đặt', type: 'date' },
+      { key: 'due_date', label: 'Hạn giao', type: 'date' }, { key: 'delivered_total', label: 'Đã giao', type: 'num', align: 'right' },
+      { key: 'qty_total', label: 'Tổng SL', type: 'num', align: 'right' }, ...money(canPrice, 'total', 'Giá trị (gồm VAT)'), status.columns,
+    ],
+    rowPath: (r) => `/sales/orders/${r.id}`, emptyText: 'Chưa có đơn bán — tự tạo khi hợp đồng được duyệt',
+  }
 }
 
 export const salesCustomers: ListConfig = {
-  crumb: ['Bán hàng', 'Khách hàng'], module: 'sales', source: 'partners_v', table: 'partners',
-  tabs: salesTabs, where: [['kind', 'customer']], searchKeys: ['code', 'name', 'phone'], order: { col: 'name', asc: true },
+  // module = materials.partners để nút Thêm/Sửa đúng với RLS của bảng partners
+  crumb: ['Bán hàng', 'Khách hàng'], module: 'materials.partners', source: 'partners_v', table: 'partners',
+  tabs: SALES_TABS, readOnly: true, searchKeys: ['code', 'name', 'phone', 'contact_name'], order: { col: 'name', asc: true }, ownerKey: 'owner_id',
+  loadRows: async () => {
+    const { data, error } = await supabase.from('partners_v').select('*').in('kind', ['customer', 'both']).order('name').limit(5000)
+    if (error) throw new Error(translateError(error.message))
+    return data ?? []
+  },
   columns: [
     { key: 'code', label: 'Mã', type: 'code' }, { key: 'name', label: 'Tên khách hàng' },
     { key: 'contact_name', label: 'Người liên hệ', render: sens('contact_name') }, { key: 'phone', label: 'Điện thoại', render: sens('phone') },
-    { key: 'province', label: 'Tỉnh/thành', render: sens('province') }, { key: 'active', label: 'Trạng thái', type: 'status' },
+    { key: 'email', label: 'Email', render: sens('email') }, { key: 'province', label: 'Tỉnh/thành', render: sens('province') },
+    { key: 'active', label: 'Trạng thái', type: 'status' },
   ],
-  form: partnerForm(), formDefaults: { kind: 'customer' }, createLabel: 'Thêm khách hàng',
-}
-
-export const salesOrders: ListConfig = {
-  crumb: ['Bán hàng', 'Đơn hàng'], module: 'sales', source: 'sales_orders', tabs: salesTabs,
-  select: '*, customer:partners_v(name)', searchKeys: ['code', 'note'], dateField: 'order_date', order: { col: 'order_date' },
-  columns: [
-    { key: 'code', label: 'Số ĐH', type: 'code' }, { key: 'customer', label: 'Khách hàng', render: (r) => r.customer?.name ?? '—' },
-    { key: 'order_date', label: 'Ngày đặt', type: 'date' }, { key: 'due_date', label: 'Hạn giao', type: 'date' },
-    { key: 'total', label: 'Giá trị', type: 'money', align: 'right' }, { key: 'status', label: 'Trạng thái', type: 'status' },
-  ],
-  form: [
-    { key: 'customer_id', label: 'Khách hàng', type: 'ref', required: true, ref: { table: 'partners_v', label: 'name' } },
-    { key: 'contract_id', label: 'Theo hợp đồng', type: 'ref', ref: { table: 'sales_contracts', label: 'code' } },
-    { key: 'due_date', label: 'Hạn giao', type: 'date' },
-    { key: 'total', label: 'Giá trị (₫)', type: 'number' },
-    { key: 'status', label: 'Trạng thái', type: 'select', options: opt('draft', 'confirmed', 'producing', 'delivered', 'closed', 'cancelled') },
-    { key: 'note', label: 'Ghi chú', type: 'textarea' },
-  ],
-  formDefaults: { status: 'draft' }, createLabel: 'Tạo đơn hàng',
+  form: partnerForm(), formDefaults: { kind: 'customer', active: true }, createLabel: 'Thêm khách hàng',
+  rowPath: (r) => `/sales/customers/${r.id}`,
 }
 
 /* ===================== MUA HÀNG ===================== */
@@ -370,22 +391,6 @@ function partnerForm() {
 
 function Progress({ pct }: { pct: number }) {
   return <span className="progress"><span style={{ width: `${Math.min(100, pct ?? 0)}%` }} /><em>{pct ?? 0}%</em></span>
-}
-
-function ApproveButtons({ fn, id, module, reload }: { fn: string; id: string; module: string; reload: () => void }) {
-  const { can } = useAuth()
-  const [busy, setBusy] = useState(false)
-  if (!can(module, 'approve')) return null
-  const act = async (ok: boolean) => {
-    setBusy(true)
-    const { error } = await supabase.rpc(fn, { p_id: id, p_approve: ok })
-    setBusy(false)
-    if (error) alert(error.message); else reload()
-  }
-  return <>
-    <button className="btn sm primary" disabled={busy} onClick={() => act(true)}>Duyệt</button>
-    <button className="btn sm danger" disabled={busy} onClick={() => act(false)}>Từ chối</button>
-  </>
 }
 
 /* ===================== TÀI CHÍNH ===================== */

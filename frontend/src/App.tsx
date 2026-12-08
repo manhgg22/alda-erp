@@ -29,6 +29,9 @@ import { ShopFloorPage, WorkOrdersPage } from './pages/Mfg'
 import { QcPage } from './pages/Qc'
 import { QcInspectionPage } from './pages/QcInspection'
 import { BiPage } from './pages/Bi'
+import { CrmPage, LeadDetailPage } from './pages/Crm'
+import { QuoteDetailPage, QuoteFormPage } from './pages/SalesQuote'
+import { ContractDetailPage, CustomerDetailPage, CustomerList, OrderDetailPage, SalesHome, SalesList } from './pages/Sales'
 import { ErpFrame } from './pages/Erp'
 import { AgingPage, InvoiceDetailPage, InvoicesPage, PaymentDetailPage, PaymentFormPage, PaymentsPage, SchedulePage } from './pages/Finance'
 import { ReportsPage } from './pages/Reports'
@@ -74,10 +77,20 @@ export default function App() {
             <Route path="chat" element={<Need module="chat"><Chat /></Need>} />
             <Route path="account" element={<Account />} />
 
-            {/* Bán hàng */}
-            <Route path="sales" element={<Need module="sales"><ListPage cfg={L.salesContracts} active="Hợp đồng" /></Need>} />
-            <Route path="sales/customers" element={<Need module="sales"><ListPage cfg={L.salesCustomers} active="Khách hàng" /></Need>} />
-            <Route path="sales/orders" element={<Need module="sales"><ListPage cfg={L.salesOrders} active="Đơn hàng" /></Need>} />
+            {/* Bán hàng & CRM — giá bán theo quyền sales.prices (khớp sales_can_price() trong DB) */}
+            <Route path="sales" element={<Need module="sales"><SalesHome /></Need>} />
+            <Route path="sales/crm" element={<Need module="sales"><CrmPage /></Need>} />
+            <Route path="sales/crm/:id" element={<Need module="sales"><LeadDetailPage /></Need>} />
+            <Route path="sales/quotes" element={<Need module="sales"><SalesList kind="quotes" /></Need>} />
+            <Route path="sales/quotes/new" element={<Need module="sales" action="create"><Need module="sales.prices"><QuoteFormPage /></Need></Need>} />
+            <Route path="sales/quotes/:id" element={<Need module="sales"><QuoteDetailPage /></Need>} />
+            <Route path="sales/quotes/:id/edit" element={<Need module="sales" action="edit"><Need module="sales.prices"><QuoteFormPage /></Need></Need>} />
+            <Route path="sales/contracts" element={<Need module="sales"><SalesList kind="contracts" /></Need>} />
+            <Route path="sales/contracts/:id" element={<Need module="sales"><ContractDetailPage /></Need>} />
+            <Route path="sales/orders" element={<Need module="sales"><SalesList kind="orders" /></Need>} />
+            <Route path="sales/orders/:id" element={<Need module="sales"><OrderDetailPage /></Need>} />
+            <Route path="sales/customers" element={<Need module="sales"><CustomerList /></Need>} />
+            <Route path="sales/customers/:id" element={<Need module="sales"><CustomerDetailPage /></Need>} />
 
             {/* Mua hàng */}
             <Route path="purchasing" element={<PurchasingPage />} />

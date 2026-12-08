@@ -11,7 +11,15 @@ export const MENU: MenuItem[] = [
   { label: 'Tổng quan', icon: 'dashboard', path: '/', module: 'dashboard' },
   { label: 'Việc của tôi', icon: 'tasks', path: '/inbox', module: 'my_work' },
   { label: 'Chat nội bộ', icon: 'chat', path: '/chat', module: 'chat' },
-  { label: 'Bán hàng', icon: 'sales', path: '/sales', module: 'sales' },
+  {
+    label: 'Bán hàng', icon: 'sales', children: [
+      { label: 'CRM – Yêu cầu khách', path: '/sales/crm', module: 'sales' },
+      { label: 'Báo giá bán', path: '/sales/quotes', module: 'sales' },
+      { label: 'Hợp đồng', path: '/sales/contracts', module: 'sales' },
+      { label: 'Đơn bán', path: '/sales/orders', module: 'sales' },
+      { label: 'Khách hàng', path: '/sales/customers', module: 'sales' },
+    ],
+  },
   {
     label: 'Sản xuất', icon: 'factory', children: [
       { label: 'Quản lý dự án', path: '/orders', module: 'production' },
