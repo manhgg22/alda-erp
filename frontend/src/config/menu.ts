@@ -9,9 +9,11 @@ export interface MenuItem {
 
 export const MENU: MenuItem[] = [
   { label: 'Tổng quan', icon: 'dashboard', path: '/', module: 'dashboard' },
+  { label: 'Ban giám đốc', icon: 'chart', path: '/ceo', module: 'ceo_dashboard' },
   { label: 'Việc của tôi', icon: 'tasks', path: '/inbox', module: 'my_work' },
   { label: 'Chat nội bộ', icon: 'chat', path: '/chat', module: 'chat' },
   { label: 'Bán hàng', icon: 'sales', path: '/sales', module: 'sales' },
+  { label: 'Cổng khách B2B', icon: 'comms', path: '/b2b', module: 'portal' },
   {
     label: 'Sản xuất', icon: 'factory', children: [
       { label: 'Quản lý dự án', path: '/orders', module: 'production' },
@@ -82,6 +84,7 @@ export const MODULES: { id: string; name: string }[] = [
   { id: 'rewards', name: 'Khen thưởng' }, { id: 'audit', name: 'Nhật ký kiểm toán' },
   { id: 'engineering', name: 'Kỹ thuật (BOM, quy trình)' }, { id: 'mfg', name: 'Lệnh sản xuất' }, { id: 'mfg.report', name: 'Báo công đoạn tại xưởng' },
   { id: 'erp', name: 'ERPNext (nhúng — sổ gốc)' },
+  { id: 'ceo_dashboard', name: 'Dashboard Ban giám đốc' }, { id: 'portal', name: 'Cổng khách B2B' },
 ]
 
 export const ACTIONS: { id: string; name: string }[] = [

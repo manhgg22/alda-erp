@@ -28,6 +28,8 @@ import { ShopFloorPage, WorkOrdersPage } from './pages/Mfg'
 import { BiPage } from './pages/Bi'
 import { ErpFrame } from './pages/Erp'
 import { ReportsPage } from './pages/Reports'
+import { CeoDashboardPage } from './pages/CeoDashboard'
+import { B2bPortalPage } from './pages/B2bPortal'
 import { Account, PollPage, RolesAdmin, SettingsAdmin, UsersAdmin } from './pages/Admin'
 
 /** Chặn trang khi thiếu quyền → trang 403 (giống hệ thống gốc) */
@@ -74,6 +76,10 @@ export default function App() {
             <Route path="sales" element={<Need module="sales"><ListPage cfg={L.salesContracts} active="Hợp đồng" /></Need>} />
             <Route path="sales/customers" element={<Need module="sales"><ListPage cfg={L.salesCustomers} active="Khách hàng" /></Need>} />
             <Route path="sales/orders" element={<Need module="sales"><ListPage cfg={L.salesOrders} active="Đơn hàng" /></Need>} />
+
+            {/* Ban giám đốc & Cổng khách B2B (phía ALDA) */}
+            <Route path="ceo" element={<Need module="ceo_dashboard"><CeoDashboardPage /></Need>} />
+            <Route path="b2b" element={<Need module="portal"><B2bPortalPage /></Need>} />
 
             {/* Mua hàng */}
             <Route path="purchasing" element={<PurchasingPage />} />
