@@ -25,6 +25,7 @@ export const MENU: MenuItem[] = [
     label: 'Kỹ thuật', icon: 'engineering', children: [
       { label: 'Định mức BOM', path: '/engineering/bom', module: 'engineering' },
       { label: 'Quy trình & trạm', path: '/engineering/routing', module: 'engineering' },
+      { label: 'Bản vẽ kỹ thuật', path: '/engineering/drawings', module: 'drawings' },
     ],
   },
   { label: 'Mua hàng', icon: 'cart', path: '/purchasing', module: 'pr' },
@@ -80,7 +81,7 @@ export const MODULES: { id: string; name: string }[] = [
   { id: 'stock', name: 'Tồn kho' }, { id: 'trace', name: 'Truy xuất' }, { id: 'warehouse_settings', name: 'Cài đặt kho' },
   { id: 'catalog', name: 'Danh mục' }, { id: 'hr', name: 'Nhân sự' }, { id: 'bi', name: 'Báo cáo & BI' },
   { id: 'rewards', name: 'Khen thưởng' }, { id: 'audit', name: 'Nhật ký kiểm toán' },
-  { id: 'engineering', name: 'Kỹ thuật (BOM, quy trình)' }, { id: 'mfg', name: 'Lệnh sản xuất' }, { id: 'mfg.report', name: 'Báo công đoạn tại xưởng' },
+  { id: 'engineering', name: 'Kỹ thuật (BOM, quy trình)' }, { id: 'drawings', name: 'Bản vẽ kỹ thuật' }, { id: 'mfg', name: 'Lệnh sản xuất' }, { id: 'mfg.report', name: 'Báo công đoạn tại xưởng' },
   { id: 'erp', name: 'ERPNext (nhúng — sổ gốc)' },
 ]
 
