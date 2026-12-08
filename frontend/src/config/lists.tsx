@@ -4,6 +4,7 @@ import { useAuth } from '../lib/auth'
 import { fmtDate } from '../lib/format'
 import { Badge } from '../components/ui'
 import type { ListConfig, Row } from '../components/ListPage'
+import { labelOptions, NCR_DISPOSITION, NCR_STATUS, QC_KIND, QC_RESULT, QC_STATUS, QC_TABS, QC_TARGET, QcBadge, QcErpLink } from '../lib/qc'
 
 /* ===================== BÁN HÀNG ===================== */
 const salesTabs = [
@@ -383,3 +384,77 @@ function ApproveButtons({ fn, id, module, reload }: { fn: string; id: string; mo
   </>
 }
 
+
+/* ===================== CHẤT LƯỢNG (QC) ===================== */
+// Chỉ đọc: mọi thao tác ghi đi qua RPC ở pages/Qc*.tsx
+const qcTarget = (r: Row) => r.target_type === 'weld' ? `Mối hàn ${r.weld_code ?? ''}`
+  : r.target_type === 'job_card' ? `${r.wo_code ?? ''} · ${r.job_operation ?? ''}`
+    : r.target_type === 'work_order' ? `Lệnh ${r.wo_code ?? ''}`
+      : `${r.stock_doc_no ?? ''} · ${r.material_code ?? ''}`
+
+export const qcInspections: ListConfig = {
+  crumb: ['Chất lượng', 'Phiếu kiểm'], module: 'qc', source: 'qc_inspections_v', tabs: QC_TABS,
+  readOnly: true, selectable: false, ownerScopes: false, dateField: 'created_at', order: { col: 'created_at' },
+  searchKeys: ['code', 'template_name', 'project_code', 'wo_code', 'heat_no', 'material_code', 'material_name', 'weld_code', 'stock_doc_no', 'ncr_code'],
+  createPath: '/qc?new=1', createLabel: 'Lập phiếu kiểm', rowPath: (r) => `/qc/${r.id}`,
+  emptyText: 'Chưa có phiếu kiểm trong khoảng ngày này',
+  filters: [
+    { key: 'status', label: 'Mọi trạng thái', options: labelOptions(QC_STATUS) },
+    { key: 'result', label: 'Mọi kết quả', options: labelOptions(QC_RESULT) },
+    { key: 'kind', label: 'Mọi loại kiểm', options: labelOptions(QC_KIND) },
+    { key: 'target_type', label: 'Mọi đối tượng kiểm', options: labelOptions(QC_TARGET) },
+  ],
+  kpis: [
+    { label: 'Đang soạn (nháp)', icon: '✎', tone: 'amber', count: (r) => r.filter((x) => x.status === 'draft').length },
+    { label: 'Đã chốt đạt', icon: '✓', tone: 'green', count: (r) => r.filter((x) => x.status === 'final' && x.result === 'pass' && !x.superseded_by).length },
+    { label: 'Đã chốt không đạt', icon: '⊘', tone: 'red', count: (r) => r.filter((x) => x.status === 'final' && x.result === 'fail' && !x.superseded_by).length },
+    { label: 'Lỗi đồng bộ ERPNext', icon: '⚠', tone: 'violet', count: (r) => r.filter((x) => x.erp_error).length },
+  ],
+  columns: [
+    { key: 'code', label: 'Số phiếu', type: 'code' },
+    { key: 'template_name', label: 'Mẫu kiểm', width: 220 },
+    { key: 'kind', label: 'Loại', value: (r) => QC_KIND[r.kind], render: (r) => QC_KIND[r.kind] },
+    { key: 'target_type', label: 'Đối tượng kiểm', width: 230, value: qcTarget, render: qcTarget },
+    { key: 'project_code', label: 'Mã đơn' },
+    { key: 'qty', label: 'SL', type: 'num', align: 'right', width: 80 },
+    { key: 'status', label: 'Trạng thái', value: (r) => QC_STATUS[r.status]?.[0], render: (r) => <><QcBadge map={QC_STATUS} value={r.status} />{r.superseded_by && <span className="muted small"> đã thay thế</span>}</> },
+    { key: 'result', label: 'Kết quả', value: (r) => QC_RESULT[r.result]?.[0], render: (r) => <QcBadge map={QC_RESULT} value={r.result} /> },
+    { key: 'ncr_code', label: 'NCR', type: 'code' },
+    { key: 'inspector_name', label: 'Người kiểm' },
+    { key: 'created_at', label: 'Ngày lập', type: 'date' },
+    {
+      key: 'erp_name', label: 'ERPNext', width: 170, value: (r) => r.erp_name ?? (r.erp_error ? 'Lỗi' : ''),
+      render: (r) => r.erp_name ? <span onClick={(e) => e.stopPropagation()}><QcErpLink doctype="Quality Inspection" name={r.erp_name} /></span>
+        : r.erp_error ? <span className="badge badge-red" title={r.erp_error}>● Lỗi</span> : <span className="muted">—</span>,
+    },
+  ],
+}
+
+export const qcNcrs: ListConfig = {
+  crumb: ['Chất lượng', 'Không phù hợp (NCR)'], module: 'qc', source: 'qc_ncrs_v', tabs: QC_TABS,
+  readOnly: true, selectable: false, ownerScopes: false, order: { col: 'created_at' },
+  searchKeys: ['code', 'title', 'description', 'project_code', 'wo_code', 'inspection_code', 'assignee_name'],
+  createPath: '/qc?tab=ncr&ncr=new', createLabel: 'Mở NCR', rowPath: (r) => `/qc?tab=ncr&ncr=${r.id}`,
+  emptyText: 'Chưa có sự không phù hợp',
+  filters: [
+    { key: 'status', label: 'Mọi trạng thái', options: labelOptions(NCR_STATUS) },
+    { key: 'disposition', label: 'Mọi hướng xử lý', options: labelOptions(NCR_DISPOSITION) },
+  ],
+  kpis: [
+    { label: 'Đang mở', icon: '!', tone: 'amber', count: (r) => r.filter((x) => x.status === 'open').length },
+    { label: 'Đang xử lý', icon: '⚙', tone: 'violet', count: (r) => r.filter((x) => x.status === 'in_progress').length },
+    { label: 'Chờ duyệt nhân nhượng', icon: '⏳', tone: 'red', count: (r) => r.filter((x) => x.status === 'pending_approval').length },
+    { label: 'Đã đóng', icon: '✓', tone: 'blue', count: (r) => r.filter((x) => x.status === 'closed').length },
+  ],
+  columns: [
+    { key: 'code', label: 'Số NCR', type: 'code' },
+    { key: 'title', label: 'Nội dung', width: 260 },
+    { key: 'status', label: 'Trạng thái', width: 190, value: (r) => NCR_STATUS[r.status]?.[0], render: (r) => <QcBadge map={NCR_STATUS} value={r.status} /> },
+    { key: 'disposition', label: 'Hướng xử lý', value: (r) => NCR_DISPOSITION[r.disposition] ?? '', render: (r) => NCR_DISPOSITION[r.disposition] ?? '—' },
+    { key: 'project_code', label: 'Mã đơn' },
+    { key: 'wo_code', label: 'Lệnh SX' },
+    { key: 'inspection_code', label: 'Phiếu không đạt', type: 'code' },
+    { key: 'assignee_name', label: 'Người xử lý' },
+    { key: 'created_at', label: 'Ngày mở', type: 'date' },
+  ],
+}
