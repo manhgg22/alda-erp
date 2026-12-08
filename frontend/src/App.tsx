@@ -27,6 +27,7 @@ import { RoutingPage } from './pages/Engineering'
 import { ShopFloorPage, WorkOrdersPage } from './pages/Mfg'
 import { BiPage } from './pages/Bi'
 import { ErpFrame } from './pages/Erp'
+import { AgingPage, InvoiceDetailPage, InvoicesPage, PaymentDetailPage, PaymentFormPage, PaymentsPage, SchedulePage } from './pages/Finance'
 import { ReportsPage } from './pages/Reports'
 import { Account, PollPage, RolesAdmin, SettingsAdmin, UsersAdmin } from './pages/Admin'
 
@@ -83,6 +84,16 @@ export default function App() {
             <Route path="purchasing/quotes/:id" element={<Need module="purchasing"><QuoteDetail /></Need>} />
             <Route path="purchasing/po" element={<Navigate to="/purchasing?tab=po" replace />} />
             <Route path="purchasing/po/:id" element={<Need module="purchasing"><PurchaseDetail /></Need>} />
+
+            {/* Tài chính */}
+            <Route path="finance" element={<Navigate to="/finance/invoices" replace />} />
+            <Route path="finance/invoices" element={<Need module="finance"><InvoicesPage /></Need>} />
+            <Route path="finance/invoices/:kind/:key" element={<Need module="finance"><InvoiceDetailPage /></Need>} />
+            <Route path="finance/payments" element={<Need module="finance"><PaymentsPage /></Need>} />
+            <Route path="finance/payments/new" element={<Need module="finance" action="create"><PaymentFormPage /></Need>} />
+            <Route path="finance/payments/:key" element={<Need module="finance"><PaymentDetailPage /></Need>} />
+            <Route path="finance/schedule" element={<Need module="finance"><SchedulePage /></Need>} />
+            <Route path="finance/aging" element={<Need module="finance"><AgingPage /></Need>} />
 
             {/* Sản xuất */}
             <Route path="orders" element={<Need module="production"><ProjectsPage /></Need>} />
