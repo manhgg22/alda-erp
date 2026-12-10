@@ -1,4 +1,4 @@
-// ERPNext 16 nhúng thẳng trong web ALDA (không mở trang khác).
+// Phần BOM của ERPNext 16 nhúng thẳng trong web ALDA (không mở trang khác).
 // Luồng tự đăng nhập: xin "vé" từ bridge (đã kiểm quyền erp theo phiên ALDA) → iframe nạp URL
 // đăng nhập của ERPNext (đặt cookie phiên first-party) → tự chuyển sang trang desk cần xem.
 // Dùng cùng host (127.0.0.1) cho cả đăng nhập lẫn trang desk để cookie áp đúng.
@@ -8,23 +8,20 @@ import { supabase } from '../lib/supabase'
 
 const BRIDGE = ((import.meta.env.VITE_BRIDGE_URL as string | undefined) || 'http://127.0.0.1:8099').replace(/\/$/, '')
 
-// Lối tắt hay dùng cho Quản trị / Kế toán
+// Web ALDA chỉ nhúng phần BOM của ERPNext. Các nghiệp vụ khác đã có trang riêng trên web.
+// Phía ERPNext cũng tự chặn điều hướng ra ngoài BOM (alda_cim/public/js/alda_embed.js).
 const SHORTCUTS: { label: string; path: string }[] = [
-  { label: 'Trang chủ', path: '/app/home' },
-  { label: 'Sổ tồn kho', path: '/app/query-report/Stock Ledger' },
-  { label: 'Tồn kho hiện tại', path: '/app/query-report/Stock Balance' },
-  { label: 'Đơn mua (PO)', path: '/app/purchase-order' },
-  { label: 'Hoá đơn mua', path: '/app/purchase-invoice' },
-  { label: 'Hoá đơn bán', path: '/app/sales-invoice' },
-  { label: 'Phiếu thu/chi', path: '/app/payment-entry' },
-  { label: 'BOM', path: '/app/bom' },
-  { label: 'Lệnh sản xuất', path: '/app/work-order' },
-  { label: 'Kế toán', path: '/app/accounting' },
+  { label: 'Danh sách BOM', path: '/app/bom' },
+  { label: 'Tạo BOM mới', path: '/app/bom/new' },
+  { label: 'Tra cứu BOM', path: '/app/query-report/BOM Explorer' },
+  { label: 'Tồn kho theo BOM', path: '/app/query-report/BOM Stock Report' },
 ]
+const ALLOWED = (p: string) => p.startsWith('/app/bom') || SHORTCUTS.some((s) => s.path === p)
 
 export function ErpFrame() {
   const [params] = useSearchParams()
-  const target = params.get('p') || '/app/home'
+  const asked = params.get('p') || '/app/bom'
+  const target = ALLOWED(asked) ? asked : '/app/bom'
   const ref = useRef<HTMLIFrameElement>(null)
   const phase = useRef<'idle' | 'login' | 'target'>('idle')
   const erpBase = useRef<string>('')
@@ -77,7 +74,7 @@ export function ErpFrame() {
   return (
     <div className="erp-embed" style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 96px)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-        <strong style={{ marginRight: 4 }}>ERPNext</strong>
+        <strong style={{ marginRight: 4 }}>BOM · ERPNext</strong>
         {SHORTCUTS.map((s) => (
           <Link key={s.path} className={cur(s.path)} to={`/erp?p=${encodeURIComponent(s.path)}`} style={{ padding: '4px 10px', fontSize: 13 }}>
             {s.label}
@@ -93,7 +90,7 @@ export function ErpFrame() {
       {state === 'error' && (
         <div className="error-box">
           {msg}
-          {msg.includes('quyền') && <div className="small">Chỉ vai trò Quản trị và Kế toán được mở ERPNext nhúng. Các vai khác dùng trang ALDA tương ứng.</div>}
+          {msg.includes('quyền') && <div className="small">Vai trò của bạn không được mở BOM trên ERPNext. Hãy dùng trang ALDA tương ứng.</div>}
         </div>
       )}
 

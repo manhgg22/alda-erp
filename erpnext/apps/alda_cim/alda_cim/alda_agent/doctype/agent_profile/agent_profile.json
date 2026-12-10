@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:agent_id",
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "agent_id",
+  "title",
+  "enabled",
+  "column_1",
+  "erp_user",
+  "model",
+  "daily_budget_usd",
+  "section_2",
+  "description",
+  "allowed_tools",
+  "allowed_actions",
+  "schedule",
+  "instructions",
+  "created_via",
+  "source_request",
+  "can_delegate_to"
+ ],
+ "fields": [
+  {
+   "description": "VD: material-agent",
+   "fieldname": "agent_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mã agent",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tên hiển thị",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Đang hoạt động"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Phải có role ALDA Agent, không có quyền Submit",
+   "fieldname": "erp_user",
+   "fieldtype": "Link",
+   "label": "Tài khoản ERPNext của agent",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "default": "claude-opus-5-5",
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model AI"
+  },
+  {
+   "default": "5",
+   "fieldname": "daily_budget_usd",
+   "fieldtype": "Currency",
+   "label": "Ngân sách / ngày (USD)"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Vai trò & quyền"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Mục tiêu / phạm vi",
+   "reqd": 1
+  },
+  {
+   "description": "Mỗi dòng một tên tool của Agent Gateway",
+   "fieldname": "allowed_tools",
+   "fieldtype": "Small Text",
+   "label": "Công cụ được dùng",
+   "reqd": 1
+  },
+  {
+   "description": "Mỗi dòng một action_type",
+   "fieldname": "allowed_actions",
+   "fieldtype": "Small Text",
+   "label": "Loại đề xuất được tạo"
+  },
+  {
+   "default": "Hằng ngày",
+   "fieldname": "schedule",
+   "fieldtype": "Select",
+   "label": "Chạy định kỳ",
+   "options": "Không\nHằng giờ\nHằng ngày\nHằng tuần"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Long Text",
+   "label": "Chỉ dẫn (system prompt)"
+  },
+  {
+   "default": "Cấu hình tay",
+   "description": "Agent soạn bằng AI luôn ở trạng thái TẮT cho tới khi người có thẩm quyền bật.",
+   "fieldname": "created_via",
+   "fieldtype": "Select",
+   "label": "Nguồn tạo",
+   "options": "Cấu hình tay\nSoạn bằng AI",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_request",
+   "fieldtype": "Small Text",
+   "label": "Mô tả gốc (khi soạn bằng AI)",
+   "read_only": 1
+  },
+  {
+   "description": "Mỗi dòng một mã agent. Trống = không được giao việc cho ai. Giao việc KHÔNG chuyển quyền: agent nhận chỉ dùng tool của chính nó.",
+   "fieldname": "can_delegate_to",
+   "fieldtype": "Small Text",
+   "label": "Được giao việc cho agent (A2A)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Agent",
+ "name": "Agent Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Agent",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

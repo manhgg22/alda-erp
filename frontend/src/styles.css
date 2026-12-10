@@ -499,3 +499,26 @@ select.pct { padding: 3px 6px; font-size: 12px; } .pct-done { background: #ecf8f
 .chat-search { padding: 0 12px 10px; } .chat-search input { width: 100%; }
 .chat-empty { flex: 1; display: grid; place-items: center; align-content: center; gap: 10px; text-align: center; padding: 24px; }
 .chat-empty .empty-ic { width: 52px; height: 52px; border-radius: 12px; background: var(--hover); display: grid; place-items: center; font-size: 24px; }
+
+/* ── Trợ lý ALDA ── */
+.assist-fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 0;
+  background: var(--blue); color: #fff; box-shadow: 0 6px 18px rgba(16,24,40,.22); cursor: pointer; display: grid; place-items: center; }
+.assist-panel { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 380px; max-width: calc(100vw - 32px); height: 560px;
+  max-height: calc(100vh - 100px); background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(16,24,40,.24); display: flex; flex-direction: column; overflow: hidden; }
+.assist-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.assist-head .icon-btn { margin-left: auto; }
+.assist-list { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.assist-msg { display: flex; flex-direction: column; gap: 6px; }
+.assist-msg.user { align-items: flex-end; }
+.assist-msg .bubble { max-width: 88%; padding: 8px 11px; border-radius: 12px; background: var(--blue-50); white-space: pre-wrap; line-height: 1.45; }
+.assist-msg.user .bubble { background: var(--blue); color: #fff; }
+.assist-hits, .assist-empty { display: flex; flex-direction: column; gap: 4px; }
+.assist-hits button { display: flex; justify-content: space-between; gap: 8px; text-align: left; padding: 7px 9px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; }
+.assist-hits button:hover, .assist-chip:hover { background: var(--hover); }
+.assist-chip { align-self: flex-start; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text); cursor: pointer; }
+.assist-confirm { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px dashed var(--amber); border-radius: 8px; }
+.assist-input { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line); }
+.assist-input input { flex: 1; min-width: 0; }
+@media (max-width: 720px) { .assist-fab { bottom: 76px; } .assist-panel { right: 16px; left: 16px; width: auto; bottom: 76px; height: 70vh; } }

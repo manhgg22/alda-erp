@@ -1,0 +1,409 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "MTC-.YYYY.-.#####",
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "batch_no",
+  "heat_no",
+  "column_1",
+  "supplier",
+  "purchase_receipt",
+  "verification_status",
+  "section_2",
+  "certificate_no",
+  "certificate_type",
+  "issue_date",
+  "column_3",
+  "material_spec",
+  "manufacturer",
+  "thickness_mm",
+  "attachment",
+  "section_4",
+  "co_no",
+  "co_form",
+  "co_attachment",
+  "column_5",
+  "retest_required",
+  "retest_lab",
+  "retest_report_no",
+  "retest_result",
+  "retest_attachment",
+  "section_6",
+  "chemical",
+  "section_7",
+  "mechanical",
+  "section_8",
+  "verified_by",
+  "verified_on",
+  "column_9",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Vật tư",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Tên vật tư",
+   "read_only": 1
+  },
+  {
+   "description": "Lô trong ERPNext = Heat No. của vật tư",
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lô (Batch)",
+   "options": "Batch",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "batch_no.custom_heat_no",
+   "fieldname": "heat_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Heat No.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Nhà cung cấp",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Link",
+   "label": "Phiếu nhập",
+   "options": "Purchase Receipt"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Chờ kiểm tra",
+   "fieldname": "verification_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trạng thái kiểm tra",
+   "no_copy": 1,
+   "options": "Chờ kiểm tra\nĐã chấp nhận\nTừ chối",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Chứng chỉ"
+  },
+  {
+   "fieldname": "certificate_no",
+   "fieldtype": "Data",
+   "label": "Số chứng chỉ",
+   "reqd": 1
+  },
+  {
+   "default": "EN 10204 3.1",
+   "fieldname": "certificate_type",
+   "fieldtype": "Select",
+   "label": "Loại chứng chỉ",
+   "options": "EN 10204 3.1\nEN 10204 3.2\nEN 10204 2.2\nCO/CQ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "Ngày cấp"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "VD: SA-516 Gr.70, SA-240 304L",
+   "fieldname": "material_spec",
+   "fieldtype": "Data",
+   "label": "Mác vật liệu (spec)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "manufacturer",
+   "fieldtype": "Data",
+   "label": "Nhà sản xuất (mill)"
+  },
+  {
+   "fieldname": "thickness_mm",
+   "fieldtype": "Float",
+   "label": "Chiều dày (mm)"
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "File chứng chỉ gốc",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Xuất xứ & thử lại"
+  },
+  {
+   "description": "Chứng nhận xuất xứ đi kèm lô hàng",
+   "fieldname": "co_no",
+   "fieldtype": "Data",
+   "label": "Số C/O"
+  },
+  {
+   "fieldname": "co_form",
+   "fieldtype": "Select",
+   "label": "Mẫu C/O",
+   "options": "\nForm E\nForm AK\nForm D\nForm VK\nKhác\nKhông có"
+  },
+  {
+   "fieldname": "co_attachment",
+   "fieldtype": "Attach",
+   "label": "File C/O"
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "VD: hợp đồng / TPI yêu cầu thử lại tại Quatest",
+   "fieldname": "retest_required",
+   "fieldtype": "Check",
+   "label": "Yêu cầu thử lại tại phòng thí nghiệm độc lập"
+  },
+  {
+   "depends_on": "retest_required",
+   "fieldname": "retest_lab",
+   "fieldtype": "Data",
+   "label": "Phòng thí nghiệm"
+  },
+  {
+   "depends_on": "retest_required",
+   "fieldname": "retest_report_no",
+   "fieldtype": "Data",
+   "label": "Số kết quả thử lại"
+  },
+  {
+   "depends_on": "retest_required",
+   "fieldname": "retest_result",
+   "fieldtype": "Select",
+   "label": "Kết quả thử lại",
+   "options": "\nĐạt\nKhông đạt"
+  },
+  {
+   "depends_on": "retest_required",
+   "fieldname": "retest_attachment",
+   "fieldtype": "Attach",
+   "label": "File kết quả thử lại"
+  },
+  {
+   "fieldname": "section_6",
+   "fieldtype": "Section Break",
+   "label": "Thành phần hoá học"
+  },
+  {
+   "fieldname": "chemical",
+   "fieldtype": "Table",
+   "label": "Thành phần hoá học",
+   "options": "MTC Chemical"
+  },
+  {
+   "fieldname": "section_7",
+   "fieldtype": "Section Break",
+   "label": "Cơ tính"
+  },
+  {
+   "fieldname": "mechanical",
+   "fieldtype": "Table",
+   "label": "Cơ tính",
+   "options": "MTC Mechanical"
+  },
+  {
+   "fieldname": "section_8",
+   "fieldtype": "Section Break",
+   "label": "Kiểm tra"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "verified_by",
+   "fieldtype": "Link",
+   "label": "Người kiểm tra",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "verified_on",
+   "fieldtype": "Datetime",
+   "label": "Thời điểm kiểm tra",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Sửa đổi từ",
+   "no_copy": 1,
+   "options": "Material Test Certificate",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Quality",
+ "name": "Material Test Certificate",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA QC",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Agent",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "batch_no,heat_no,certificate_no,item_code",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "certificate_no",
+ "track_changes": 1
+}

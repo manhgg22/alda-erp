@@ -1,0 +1,8 @@
+/* Chế độ nhúng BOM từ web ALDA (xem public/js/alda_embed.js). */
+body.alda-embed .dock,
+body.alda-embed .body-sidebar-container,
+body.alda-embed .dock-reveal,
+body.alda-embed .dock-edge,
+body.alda-embed .sidebar-edge {
+	display: none !important;
+}

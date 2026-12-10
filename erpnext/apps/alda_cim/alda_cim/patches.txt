@@ -1,0 +1,4 @@
+[pre_model_sync]
+
+[post_model_sync]
+alda_cim.patches.v1.rename_projects_to_order_code

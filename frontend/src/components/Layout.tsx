@@ -7,6 +7,7 @@ import { Icon, ICONS } from '../config/icons'
 import { PurchasingHelp } from './PurchasingHelp'
 import { Appearance, COLOR_SETS, type Theme } from './Appearance'
 import { REPORTS } from '../config/reports'
+import { Assistant } from './Assistant'
 
 function applyTheme(t: Theme) {
   const root = document.documentElement
@@ -203,6 +204,7 @@ export function Layout() {
       </div></>}
       {appearance && <Appearance theme={theme} color={color} onChange={changeAppearance} onClose={() => setAppearance(false)} />}
       {palette && <CommandPalette onClose={() => setPalette(false)} />}
+      <Assistant />
     </div>
   )
 }

@@ -1,0 +1,265 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "AGT-.YYYY.-.#####",
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "from_agent",
+  "to_agent",
+  "status",
+  "column_1",
+  "project",
+  "reference_doctype",
+  "reference_name",
+  "section_2",
+  "request_summary",
+  "request",
+  "context",
+  "section_3",
+  "result",
+  "result_action",
+  "completed_on",
+  "section_4",
+  "parent_task",
+  "depth",
+  "chain",
+  "dedupe_key",
+  "trace_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "from_agent",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Agent giao",
+   "options": "Agent Profile",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_agent",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Agent nhận",
+   "options": "Agent Profile",
+   "reqd": 1
+  },
+  {
+   "default": "Mới",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trạng thái",
+   "options": "Mới\nĐang xử lý\nHoàn thành\nTừ chối\nLỗi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Mã đơn",
+   "options": "Project"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Liên quan đến",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Chứng từ",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Yêu cầu"
+  },
+  {
+   "fieldname": "request_summary",
+   "fieldtype": "Data",
+   "label": "Tóm tắt việc",
+   "reqd": 1
+  },
+  {
+   "fieldname": "request",
+   "fieldtype": "Small Text",
+   "label": "Nội dung giao việc",
+   "reqd": 1
+  },
+  {
+   "fieldname": "context",
+   "fieldtype": "Code",
+   "label": "Ngữ cảnh kèm theo (JSON)",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Kết quả"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Text",
+   "label": "Kết quả của agent nhận",
+   "read_only": 1
+  },
+  {
+   "fieldname": "result_action",
+   "fieldtype": "Link",
+   "label": "Đề xuất sinh ra",
+   "options": "Agent Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Xong lúc",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Chuỗi giao việc"
+  },
+  {
+   "fieldname": "parent_task",
+   "fieldtype": "Link",
+   "label": "Việc cha",
+   "options": "Agent Task",
+   "read_only": 1
+  },
+  {
+   "fieldname": "depth",
+   "fieldtype": "Int",
+   "label": "Độ sâu chuỗi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "chain",
+   "fieldtype": "Small Text",
+   "label": "Các agent trong chuỗi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dedupe_key",
+   "fieldtype": "Data",
+   "label": "Khoá chống trùng",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "trace_id",
+   "fieldtype": "Data",
+   "label": "Trace ID",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Agent",
+ "name": "Agent Task",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Trưởng KT",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Agent",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "from_agent,to_agent,project,status",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "request_summary",
+ "track_changes": 1
+}

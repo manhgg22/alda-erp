@@ -25,13 +25,12 @@ export const config = {
     container: process.env.ERP_BACKEND_CONTAINER || "alda-erpnext-backend-1",
   },
   pollMs: Number(process.env.BRIDGE_POLL_MS || 3000),
-  // Nhúng ERPNext vào web ALDA: HTTP cấp vé đăng nhập desk, chỉ cho người dùng được phép.
+  // Nhúng ERPNext vào web ALDA: cấp đăng nhập một lần vào tài khoản ERPNext RIÊNG của từng người
+  // (alda_cim.embed.issue_login). Không còn dùng chung Administrator.
   embed: {
     httpPort: Number(process.env.BRIDGE_HTTP_PORT || 8099),
     supabaseUrl: (process.env.SUPABASE_URL || "http://127.0.0.1:54321").replace(/\/$/, ""),
     supabaseAnonKey: process.env.SUPABASE_ANON_KEY || "",
-    erpUser: process.env.ERP_EMBED_USER || "Administrator",
-    erpPassword: process.env.ERP_EMBED_PASSWORD || process.env.ERP_ADMIN_PASSWORD || "",
     origins: (process.env.BRIDGE_HTTP_ORIGINS ||
       "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173").split(","),
   },

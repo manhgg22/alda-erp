@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Language: Vietnamese
+  All artifacts must be written in Vietnamese.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Project: ALDA ERP / CIM cho xưởng chế tạo thiết bị áp lực (nồi hơi, bình áp lực).
+  - ERPNext 16 là hệ chính (app alda_cim: doctype, cổng chặn QC/thử áp/MTC, Agent Gateway, Knowledge Graph, A2A).
+  - Web ALDA: React + Vite + Supabase (RLS, has_perm, role_permissions) là lớp nghiệp vụ và phân quyền.
+  - bridge/ (Node, outbox) đồng bộ web <-> ERPNext; agents/ (Python, FastAPI, Temporal, MCP) chỉ đọc + đề xuất.
+  - Mã đơn DA-YYYY-NNNN xuyên suốt 9 khâu. Chuẩn tham chiếu: ISA-95/ISA-88, QCVN 01:2008 cho nồi hơi.
+  - Mọi thay đổi quyền phải nêu rõ vai trò nào được gì, và có kiểm thử chặn (blocked) tương ứng.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

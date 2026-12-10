@@ -29,3 +29,10 @@ gobot/data/
 .hermes.md
 .hermes/
 hermes/
+
+# Dịch vụ agents (khoá API agent, venv)
+agents/.env
+agents/.env.agents
+agents/.venv/
+agents/**/__pycache__/
+erpnext/apps/**/__pycache__/

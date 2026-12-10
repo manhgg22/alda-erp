@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "welder",
+  "welder_name",
+  "wpq",
+  "stamp"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "welder",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Thợ hàn",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fetch_from": "welder.employee_name",
+   "fieldname": "welder_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Họ tên",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "wpq",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "WPQ áp dụng",
+   "options": "Welder Qualification",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "stamp",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stamp",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Welding",
+ "name": "Weld Joint Welder",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,335 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:pqr_no",
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pqr_no",
+  "welding_process",
+  "code_edition",
+  "column_1",
+  "base_spec",
+  "base_p_no",
+  "base_group_no",
+  "section_2",
+  "test_thickness_mm",
+  "qualified_t_min",
+  "qualified_t_max",
+  "column_3",
+  "filler_spec",
+  "filler_f_no",
+  "filler_a_no",
+  "position",
+  "preheat_c",
+  "pwht",
+  "impact_tested",
+  "section_4",
+  "tests",
+  "attachment",
+  "approved_by",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "pqr_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Số PQR",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "welding_process",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Quá trình hàn",
+   "options": "SMAW\nGTAW\nGMAW\nFCAW\nSAW\nGTAW+SMAW",
+   "reqd": 1
+  },
+  {
+   "default": "ASME IX",
+   "fieldname": "code_edition",
+   "fieldtype": "Data",
+   "label": "Tiêu chuẩn"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_spec",
+   "fieldtype": "Data",
+   "label": "Vật liệu cơ bản (spec)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "base_p_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "P-No.",
+   "reqd": 1
+  },
+  {
+   "fieldname": "base_group_no",
+   "fieldtype": "Data",
+   "label": "Group No."
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Biến số"
+  },
+  {
+   "fieldname": "test_thickness_mm",
+   "fieldtype": "Float",
+   "label": "Chiều dày mẫu thử T (mm)",
+   "reqd": 1
+  },
+  {
+   "description": "Tự tính theo QW-451.1",
+   "fieldname": "qualified_t_min",
+   "fieldtype": "Float",
+   "label": "Chiều dày đủ điều kiện min (mm)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qualified_t_max",
+   "fieldtype": "Float",
+   "label": "Chiều dày đủ điều kiện max (mm)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "filler_spec",
+   "fieldtype": "Data",
+   "label": "Vật liệu hàn (SFA)"
+  },
+  {
+   "fieldname": "filler_f_no",
+   "fieldtype": "Data",
+   "label": "F-No."
+  },
+  {
+   "fieldname": "filler_a_no",
+   "fieldtype": "Data",
+   "label": "A-No."
+  },
+  {
+   "fieldname": "position",
+   "fieldtype": "Data",
+   "label": "Tư thế hàn mẫu"
+  },
+  {
+   "fieldname": "preheat_c",
+   "fieldtype": "Float",
+   "label": "Gia nhiệt trước (°C)"
+  },
+  {
+   "default": "Không",
+   "fieldname": "pwht",
+   "fieldtype": "Select",
+   "label": "Nhiệt luyện sau hàn (PWHT)",
+   "options": "Không\nCó"
+  },
+  {
+   "fieldname": "impact_tested",
+   "fieldtype": "Check",
+   "label": "Có thử va đập"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Kết quả thử"
+  },
+  {
+   "fieldname": "tests",
+   "fieldtype": "Table",
+   "label": "Kết quả thử",
+   "options": "PQR Test",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Hồ sơ PQR (bản ký)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Người duyệt",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Sửa đổi từ",
+   "no_copy": 1,
+   "options": "PQR",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Welding",
+ "name": "PQR",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Hàn",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Trưởng KT",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Agent",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "pqr_no",
+ "track_changes": 1
+}

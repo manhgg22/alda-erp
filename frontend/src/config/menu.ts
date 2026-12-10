@@ -73,7 +73,7 @@ export const MENU: MenuItem[] = [
       { label: 'Phân tích BI', path: '/bi', module: 'bi' },
     ],
   },
-  { label: 'ERPNext', icon: 'chart', path: '/erp', module: 'erp' },
+  { label: 'BOM ERPNext', icon: 'chart', path: '/erp', module: 'erp' },
   {
     label: 'Nội bộ', icon: 'comms', children: [
       { label: 'Thông báo', path: '/announcements', module: 'comms' },

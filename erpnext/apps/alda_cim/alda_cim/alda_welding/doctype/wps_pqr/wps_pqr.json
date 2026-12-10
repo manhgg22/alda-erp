@@ -1,0 +1,61 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "pqr",
+  "welding_process",
+  "qualified_t_min",
+  "qualified_t_max"
+ ],
+ "fields": [
+  {
+   "fieldname": "pqr",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "PQR hỗ trợ",
+   "options": "PQR",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "pqr.welding_process",
+   "fieldname": "welding_process",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Quá trình",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "pqr.qualified_t_min",
+   "fieldname": "qualified_t_min",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "T min",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "pqr.qualified_t_max",
+   "fieldname": "qualified_t_max",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "T max",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Welding",
+ "name": "WPS PQR",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

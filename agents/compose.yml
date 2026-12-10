@@ -1,0 +1,38 @@
+# Hạ tầng cho dịch vụ agents ALDA: Postgres + pgvector (kho tri thức, dữ liệu riêng của agent; Temporal dùng chung)
+# và Temporal (workflow bền vững: quét định kỳ, chờ người duyệt nhiều ngày).
+# Chạy: docker compose -p alda-agents -f agents/compose.yml up -d
+services:
+  agent-db:
+    image: pgvector/pgvector:0.8.0-pg17
+    environment:
+      POSTGRES_USER: alda_agents
+      POSTGRES_PASSWORD: ${AGENT_DB_PASSWORD:-alda_agents_dev}
+      POSTGRES_DB: alda_agents
+    ports: ["127.0.0.1:54340:5432"]
+    volumes: [agent-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alda_agents"]
+      interval: 5s
+      retries: 20
+
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    depends_on:
+      agent-db: { condition: service_healthy }
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      POSTGRES_USER: alda_agents
+      POSTGRES_PWD: ${AGENT_DB_PASSWORD:-alda_agents_dev}
+      POSTGRES_SEEDS: agent-db
+    ports: ["127.0.0.1:7233:7233"]
+
+  temporal-ui:
+    image: temporalio/ui:2.31.2
+    depends_on: [temporal]
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    ports: ["127.0.0.1:8233:8080"]
+
+volumes:
+  agent-db:

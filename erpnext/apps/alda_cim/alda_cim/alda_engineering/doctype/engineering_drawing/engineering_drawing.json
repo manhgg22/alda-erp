@@ -1,0 +1,364 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:{drawing_no}-R{revision}",
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "drawing_no",
+  "revision",
+  "title",
+  "drawing_type",
+  "column_1",
+  "project",
+  "item_code",
+  "status",
+  "superseded_by",
+  "parent_drawing",
+  "section_2",
+  "design_code",
+  "design_pressure_bar",
+  "design_temp_c",
+  "column_3",
+  "mawp_bar",
+  "hydro_test_bar",
+  "corrosion_allowance_mm",
+  "section_4",
+  "file",
+  "change_note",
+  "column_5",
+  "checked_by",
+  "approved_by",
+  "customer_approval",
+  "customer_approval_ref",
+  "customer_approval_file",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "drawing_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Số bản vẽ",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "revision",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phiên bản (Rev)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Tên bản vẽ",
+   "reqd": 1
+  },
+  {
+   "default": "Bản vẽ tổng",
+   "fieldname": "drawing_type",
+   "fieldtype": "Select",
+   "label": "Loại",
+   "options": "Bản vẽ tổng\nBản vẽ chế tạo\nBản vẽ chi tiết\nWeld Map\nNozzle schedule",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Mã đơn",
+   "options": "Project"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sản phẩm",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Nháp",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Hiệu lực",
+   "no_copy": 1,
+   "options": "Nháp\nĐang hiệu lực\nĐã thay thế",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "superseded_by",
+   "fieldtype": "Link",
+   "label": "Thay thế bởi",
+   "no_copy": 1,
+   "options": "Engineering Drawing",
+   "read_only": 1
+  },
+  {
+   "description": "Cây bản vẽ = cây BOM. VD: 6.5-1-3 (ống lò) thuộc 6.5-1 (nồi hơi)",
+   "fieldname": "parent_drawing",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Bản vẽ cấp trên",
+   "options": "Engineering Drawing"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Thông số thiết kế"
+  },
+  {
+   "default": "ASME VIII Div.1",
+   "fieldname": "design_code",
+   "fieldtype": "Data",
+   "label": "Tiêu chuẩn",
+   "reqd": 1
+  },
+  {
+   "fieldname": "design_pressure_bar",
+   "fieldtype": "Float",
+   "label": "Áp suất thiết kế (bar)"
+  },
+  {
+   "fieldname": "design_temp_c",
+   "fieldtype": "Float",
+   "label": "Nhiệt độ thiết kế (°C)"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mawp_bar",
+   "fieldtype": "Float",
+   "label": "MAWP (bar)"
+  },
+  {
+   "fieldname": "hydro_test_bar",
+   "fieldtype": "Float",
+   "label": "Áp suất thử thuỷ lực (bar)"
+  },
+  {
+   "fieldname": "corrosion_allowance_mm",
+   "fieldtype": "Float",
+   "label": "Lượng dư ăn mòn (mm)"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "File & phê duyệt"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "File bản vẽ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "change_note",
+   "fieldtype": "Small Text",
+   "label": "Nội dung thay đổi so với Rev trước"
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checked_by",
+   "fieldtype": "Link",
+   "label": "Người kiểm tra",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Người duyệt",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "default": "Chờ khách duyệt",
+   "fieldname": "customer_approval",
+   "fieldtype": "Select",
+   "label": "Khách duyệt",
+   "options": "Không cần\nChờ khách duyệt\nKhách đã duyệt\nKhách từ chối",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_approval_ref",
+   "fieldtype": "Data",
+   "label": "Căn cứ khách duyệt (email / biên bản)"
+  },
+  {
+   "fieldname": "customer_approval_file",
+   "fieldtype": "Attach",
+   "label": "File khách duyệt"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Sửa đổi từ",
+   "no_copy": 1,
+   "options": "Engineering Drawing",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Engineering",
+ "name": "Engineering Drawing",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Kỹ thuật",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Trưởng KT",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Agent",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "drawing_no,project,item_code",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

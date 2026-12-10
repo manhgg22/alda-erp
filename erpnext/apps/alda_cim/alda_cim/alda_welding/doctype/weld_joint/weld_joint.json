@@ -1,0 +1,315 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:{project}-{joint_no}",
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "joint_no",
+  "joint_category",
+  "drawing",
+  "column_1",
+  "work_order",
+  "job_card",
+  "weld_date",
+  "section_2",
+  "wps",
+  "welding_process",
+  "column_3",
+  "thickness_mm",
+  "position",
+  "section_4",
+  "welders",
+  "section_5",
+  "visual_result",
+  "nde_method",
+  "nde_extent",
+  "column_6",
+  "nde_inspection",
+  "nde_status",
+  "repair_count",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Mã đơn",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "description": "Theo Weld Map. VD: L1, C2, N3",
+   "fieldname": "joint_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Số mối hàn",
+   "reqd": 1
+  },
+  {
+   "fieldname": "joint_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Loại mối (UW-3)",
+   "options": "A - Mối dọc\nB - Mối vòng\nC - Mối bích\nD - Mối đầu nối",
+   "reqd": 1
+  },
+  {
+   "fieldname": "drawing",
+   "fieldtype": "Link",
+   "label": "Bản vẽ / Weld Map",
+   "options": "Engineering Drawing",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Lệnh sản xuất",
+   "options": "Work Order"
+  },
+  {
+   "fieldname": "job_card",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Phiếu công đoạn",
+   "options": "Job Card"
+  },
+  {
+   "default": "Today",
+   "fieldname": "weld_date",
+   "fieldtype": "Date",
+   "label": "Ngày hàn",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Thông số"
+  },
+  {
+   "fieldname": "wps",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "WPS",
+   "options": "WPS",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "wps.welding_process",
+   "fieldname": "welding_process",
+   "fieldtype": "Data",
+   "label": "Quá trình",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "thickness_mm",
+   "fieldtype": "Float",
+   "label": "Chiều dày (mm)",
+   "reqd": 1
+  },
+  {
+   "description": "VD: 1G, 2G, 3G",
+   "fieldname": "position",
+   "fieldtype": "Data",
+   "label": "Tư thế",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Thợ hàn"
+  },
+  {
+   "fieldname": "welders",
+   "fieldtype": "Table",
+   "label": "Thợ hàn",
+   "options": "Weld Joint Welder",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_5",
+   "fieldtype": "Section Break",
+   "label": "Kiểm tra"
+  },
+  {
+   "default": "Chưa kiểm",
+   "fieldname": "visual_result",
+   "fieldtype": "Select",
+   "label": "Kiểm tra bằng mắt (VT)",
+   "options": "Chưa kiểm\nĐạt\nKhông đạt",
+   "reqd": 1
+  },
+  {
+   "default": "Không",
+   "fieldname": "nde_method",
+   "fieldtype": "Select",
+   "label": "NDE yêu cầu",
+   "options": "Không\nRT\nUT\nPT\nMT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nde_extent",
+   "fieldtype": "Select",
+   "label": "Mức NDE",
+   "options": "\nToàn bộ (Full)\nĐiểm (Spot)"
+  },
+  {
+   "fieldname": "column_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nde_inspection",
+   "fieldtype": "Link",
+   "label": "Phiếu NDE",
+   "options": "Quality Inspection"
+  },
+  {
+   "fetch_from": "nde_inspection.status",
+   "fieldname": "nde_status",
+   "fieldtype": "Data",
+   "label": "Kết quả NDE",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "repair_count",
+   "fieldtype": "Int",
+   "label": "Số lần sửa",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Sửa đổi từ",
+   "no_copy": 1,
+   "options": "Weld Joint",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Welding",
+ "name": "Weld Joint",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Hàn",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA QC",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Agent",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "project,joint_no,wps",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "joint_no",
+ "track_changes": 1
+}

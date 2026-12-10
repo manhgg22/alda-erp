@@ -1,0 +1,344 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:{wps_no}-R{revision}",
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "wps_no",
+  "revision",
+  "welding_process",
+  "column_1",
+  "status",
+  "joint_design",
+  "section_2",
+  "base_p_no",
+  "t_min",
+  "t_max",
+  "positions",
+  "column_3",
+  "filler_spec",
+  "filler_f_no",
+  "current_type",
+  "shielding_gas",
+  "preheat_min_c",
+  "interpass_max_c",
+  "pwht",
+  "section_4",
+  "supporting_pqrs",
+  "attachment",
+  "approved_by",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "wps_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Số WPS",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "revision",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phiên bản",
+   "reqd": 1
+  },
+  {
+   "fieldname": "welding_process",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Quá trình hàn",
+   "options": "SMAW\nGTAW\nGMAW\nFCAW\nSAW\nGTAW+SMAW",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Nháp",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Hiệu lực",
+   "no_copy": 1,
+   "options": "Nháp\nĐang hiệu lực\nHết hiệu lực",
+   "read_only": 1
+  },
+  {
+   "fieldname": "joint_design",
+   "fieldtype": "Small Text",
+   "label": "Thiết kế liên kết"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Phạm vi áp dụng"
+  },
+  {
+   "fieldname": "base_p_no",
+   "fieldtype": "Data",
+   "label": "P-No. vật liệu cơ bản",
+   "reqd": 1
+  },
+  {
+   "fieldname": "t_min",
+   "fieldtype": "Float",
+   "label": "Chiều dày min (mm)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "t_max",
+   "fieldtype": "Float",
+   "label": "Chiều dày max (mm)",
+   "reqd": 1
+  },
+  {
+   "description": "Cách nhau bởi dấu phẩy. VD: 1G,2G,3G,1F,2F",
+   "fieldname": "positions",
+   "fieldtype": "Data",
+   "label": "Tư thế cho phép",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "filler_spec",
+   "fieldtype": "Data",
+   "label": "Vật liệu hàn (SFA/AWS)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "filler_f_no",
+   "fieldtype": "Data",
+   "label": "F-No."
+  },
+  {
+   "fieldname": "current_type",
+   "fieldtype": "Select",
+   "label": "Dòng điện",
+   "options": "DCEP\nDCEN\nAC"
+  },
+  {
+   "fieldname": "shielding_gas",
+   "fieldtype": "Data",
+   "label": "Khí bảo vệ"
+  },
+  {
+   "fieldname": "preheat_min_c",
+   "fieldtype": "Float",
+   "label": "Gia nhiệt trước min (°C)"
+  },
+  {
+   "fieldname": "interpass_max_c",
+   "fieldtype": "Float",
+   "label": "Nhiệt độ giữa lớp max (°C)"
+  },
+  {
+   "default": "Không",
+   "fieldname": "pwht",
+   "fieldtype": "Select",
+   "label": "PWHT",
+   "options": "Không\nCó"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "PQR hỗ trợ"
+  },
+  {
+   "fieldname": "supporting_pqrs",
+   "fieldtype": "Table",
+   "label": "PQR hỗ trợ",
+   "options": "WPS PQR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "WPS (bản ký)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Người duyệt",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Sửa đổi từ",
+   "no_copy": 1,
+   "options": "WPS",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Welding",
+ "name": "WPS",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Hàn",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Trưởng KT",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Agent",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manufacturing User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "wps_no,welding_process",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "wps_no",
+ "track_changes": 1
+}

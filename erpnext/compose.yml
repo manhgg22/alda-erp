@@ -1,6 +1,9 @@
 services:
   backend:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
+    build:
+      context: .
+      dockerfile: Dockerfile
     networks:
       - frappe_network
     deploy:
@@ -9,6 +12,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
     environment:
       DB_HOST: db
       DB_PORT: "3306"
@@ -19,7 +23,7 @@ services:
         condition: service_completed_successfully
 
   configurator:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
     networks:
       - frappe_network
     deploy:
@@ -46,9 +50,10 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
 
   create-site:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
     networks:
       - frappe_network
     deploy:
@@ -57,6 +62,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
     entrypoint:
       - bash
       - -c
@@ -109,7 +115,7 @@ services:
       - db-data:/var/lib/mysql
 
   frontend:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
     networks:
       - frappe_network
     depends_on:
@@ -134,13 +140,16 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
+      # File tĩnh của alda_cim (JS/CSS chế độ nhúng BOM). Image nginx có sẵn assets riêng, không có alda_cim.
+      - ./apps/alda_cim/alda_cim/public:/home/frappe/frappe-bench/assets/alda_cim:ro
       # Cho phép web ALDA nhúng ERPNext bằng iframe (frame-ancestors thay X-Frame-Options)
       - ./nginx/security_headers.conf:/etc/nginx/snippets/security_headers.conf:ro
     ports:
       - "8080:8080"
 
   queue-long:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
     networks:
       - frappe_network
     deploy:
@@ -154,6 +163,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
     environment:
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
       FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
@@ -162,7 +172,7 @@ services:
         condition: service_completed_successfully
 
   queue-short:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
     networks:
       - frappe_network
     deploy:
@@ -176,6 +186,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
     environment:
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
       FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
@@ -202,7 +213,7 @@ services:
         condition: on-failure
 
   scheduler:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
     networks:
       - frappe_network
     deploy:
@@ -214,12 +225,13 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
     depends_on:
       configurator:
         condition: service_completed_successfully
 
   websocket:
-    image: frappe/erpnext:v16.62.0
+    image: alda/erpnext-cim:16
     networks:
       - frappe_network
     deploy:
@@ -234,6 +246,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - ./apps/alda_cim:/home/frappe/frappe-bench/apps/alda_cim
     depends_on:
       configurator:
         condition: service_completed_successfully

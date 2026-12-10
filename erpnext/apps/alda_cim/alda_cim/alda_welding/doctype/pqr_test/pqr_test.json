@@ -1,0 +1,61 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "test_type",
+  "specimen",
+  "value",
+  "acceptable"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "test_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Loại thử",
+   "options": "Kéo (Tensile)\nUốn (Guided Bend)\nVa đập (Impact)\nMacro\nĐộ cứng",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "specimen",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mẫu"
+  },
+  {
+   "columns": 3,
+   "fieldname": "value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Kết quả đo"
+  },
+  {
+   "columns": 2,
+   "fieldname": "acceptable",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Đánh giá",
+   "options": "Đạt\nKhông đạt",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA Welding",
+ "name": "PQR Test",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

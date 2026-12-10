@@ -1,0 +1,216 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-08 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_1",
+  "enforce_mtc",
+  "enforce_drawing",
+  "enforce_itp",
+  "enforce_welding",
+  "column_2",
+  "enforce_final_qc",
+  "enforce_dossier",
+  "enforce_approval",
+  "enforce_hydro_pressure",
+  "section_3",
+  "hydro_min_factor",
+  "column_4",
+  "hydro_min_hold_min",
+  "section_5",
+  "po_director_threshold",
+  "finished_item_groups",
+  "mtc_item_groups",
+  "integration_users",
+  "section_6",
+  "default_agent_model"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_1",
+   "fieldtype": "Section Break",
+   "label": "Cổng chặn nghiệp vụ (bật = chặn cứng)"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_mtc",
+   "fieldtype": "Check",
+   "label": "Xuất vật tư áp lực phải có MTC đã chấp nhận"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_drawing",
+   "fieldtype": "Check",
+   "label": "BOM / Lệnh SX phải có bản vẽ đã duyệt, còn hiệu lực"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_itp",
+   "fieldtype": "Check",
+   "label": "Lệnh SX phải có ITP; điểm Hold phải được giải phóng"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_welding",
+   "fieldtype": "Check",
+   "label": "Công đoạn hàn phải có nhật ký mối hàn (WPS + thợ đủ điều kiện)"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_final_qc",
+   "fieldtype": "Check",
+   "label": "Nhập kho thành phẩm phải có kiểm tra cuối (thử áp) đạt"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_dossier",
+   "fieldtype": "Check",
+   "label": "Giao hàng phải đủ hồ sơ và không còn NCR mở"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_approval",
+   "fieldtype": "Check",
+   "label": "Đơn bán / đơn mua phải do người có thẩm quyền xác nhận"
+  },
+  {
+   "default": "1",
+   "fieldname": "enforce_hydro_pressure",
+   "fieldtype": "Check",
+   "label": "Phiếu thử áp phải ghi áp suất thử ≥ mức tối thiểu và thời gian giữ áp"
+  },
+  {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break",
+   "label": "Thử áp"
+  },
+  {
+   "default": "1.3",
+   "description": "ASME VIII-1 UG-99(b): tối thiểu 1,3 × MAWP. Profile ALDA cam kết 1,5 × P thiết kế: đặt 1.5 nếu áp dụng chung.",
+   "fieldname": "hydro_min_factor",
+   "fieldtype": "Float",
+   "label": "Hệ số áp suất thử tối thiểu (× áp suất thiết kế)"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "description": "Theo quy trình thử áp nội bộ / yêu cầu của khách",
+   "fieldname": "hydro_min_hold_min",
+   "fieldtype": "Int",
+   "label": "Thời gian giữ áp tối thiểu (phút)"
+  },
+  {
+   "fieldname": "section_5",
+   "fieldtype": "Section Break",
+   "label": "Ngưỡng & danh mục"
+  },
+  {
+   "default": "200000000",
+   "fieldname": "po_director_threshold",
+   "fieldtype": "Currency",
+   "label": "Đơn mua từ mức này cần Giám đốc (VND)"
+  },
+  {
+   "default": "Thành phẩm ALDA",
+   "description": "Mỗi dòng một nhóm",
+   "fieldname": "finished_item_groups",
+   "fieldtype": "Small Text",
+   "label": "Nhóm hàng thành phẩm (bắt buộc bản vẽ)"
+  },
+  {
+   "default": "Thép tấm\nThép hình\nVật tư hàn",
+   "description": "Mỗi dòng một nhóm",
+   "fieldname": "mtc_item_groups",
+   "fieldtype": "Small Text",
+   "label": "Nhóm vật tư bắt buộc MTC"
+  },
+  {
+   "default": "alda-bridge@alda.local",
+   "description": "Chứng từ do bridge đẩy sang đã được duyệt ở web ALDA. Các cổng kỹ thuật/QC vẫn áp dụng.",
+   "fieldname": "integration_users",
+   "fieldtype": "Small Text",
+   "label": "Tài khoản tích hợp (bridge) được miễn cổng duyệt đơn bán/mua"
+  },
+  {
+   "fieldname": "section_6",
+   "fieldtype": "Section Break",
+   "label": "AI Agent"
+  },
+  {
+   "default": "claude-opus-5-5",
+   "description": "Dùng khi Agent Profile không ghi model riêng. VD: claude-opus-5-5, claude-sonnet-5-5.",
+   "fieldname": "default_agent_model",
+   "fieldtype": "Data",
+   "label": "Model Claude mặc định cho agent"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-08 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ALDA CIM",
+ "name": "ALDA CIM Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "ALDA Giám đốc",
+   "share": 1,
+   "submit": 0,
+   "write": 1
+  },
+  {
+   "amend": 0,
+   "cancel": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Quality Manager",
+   "share": 1,
+   "submit": 0,
+   "write": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
